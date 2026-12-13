@@ -42,7 +42,7 @@ export default function CartPage() {
         {/* En-tête */}
         <div className="mb-10 mt-8 border-b border-[#EAE0D6] pb-8 sm:mb-12">
           <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#B99A61]">
-            Douceur &amp; Élégance
+            Maison Homme
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

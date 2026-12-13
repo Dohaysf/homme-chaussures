@@ -1022,7 +1022,7 @@ export default async function AdminDashboard() {
               <span className="h-px w-8 bg-[#C4A17C]" />
 
               <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#9C5B6B]">
-                Douceur & Élégance
+                Maison Homme
               </p>
             </div>
 
@@ -1123,7 +1123,7 @@ export default async function AdminDashboard() {
                 </p>
 
                 <span className="block text-[8px] uppercase tracking-[0.27em] text-[#A17C76]">
-                  Douceur & Élégance
+                  Maison Homme
                 </span>
 
                 <span className="mt-3 block text-2xl text-[#B89168]">
@@ -1517,7 +1517,7 @@ export default async function AdminDashboard() {
           <div className="relative flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
             <div>
               <span className="text-[9px] uppercase tracking-[0.3em] text-[#EBC9AC]">
-                Douceur & Élégance
+                Maison Homme
               </span>
 
               <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl italic leading-tight sm:text-4xl">
@@ -1551,7 +1551,7 @@ export default async function AdminDashboard() {
         <footer className="flex flex-col justify-between gap-4 border-t border-[#EAE1DC] pb-4 pt-7 sm:flex-row sm:items-center">
           <div>
             <p className="font-[family-name:var(--font-display)] text-2xl italic text-[#854457]">
-              Douceur & Élégance
+              Maison Homme
             </p>
 
             <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#A5938B]">

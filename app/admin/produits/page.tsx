@@ -292,7 +292,7 @@ export default async function AdminProductsPage() {
 
         <div className="border-t border-[#EEE5DD] bg-[#FCFAF7] px-5 py-4 sm:px-6">
           <p className="text-xs text-[#A2948C]">
-            Douceur & Élégance · Gestion du catalogue
+            Maison Homme · Gestion du catalogue
           </p>
         </div>
       </div>
