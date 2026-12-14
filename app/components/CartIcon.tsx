@@ -26,7 +26,7 @@ export default function CartIcon() {
   };
 
   const box =
-    "flex h-11 items-center justify-center border border-[#D8C39A] bg-[#FCF8F0]/95 text-[#5A1E2E] backdrop-blur transition hover:border-[#5A1E2E]";
+    "flex h-11 items-center justify-center border border-[#e3dbcd] bg-[#f7f5f0]/95 text-[#14241f] backdrop-blur transition hover:border-[#14241f]";
   const pill = `${box} px-5 text-[12px] uppercase tracking-[0.18em]`;
 
   return (
@@ -66,7 +66,7 @@ export default function CartIcon() {
           <path d="M9 8V6a3 3 0 0 1 6 0v2" />
         </svg>
         {mounted && totalItems > 0 && (
-          <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#5A1E2E] px-1 text-[11px] text-[#F7F1E8]">
+          <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#14241f] px-1 text-[11px] text-[#f7f5f0]">
             {totalItems}
           </span>
         )}

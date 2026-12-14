@@ -1,8 +1,8 @@
 import { z } from "zod";
-
+import { POINTURES } from "@/lib/sizes";
 export const variantSchema = z.object({
   id: z.string().optional(),
-  size: z.enum(["XS", "S", "M", "L", "XL", "XXL"]),
+   size: z.enum(POINTURES),
   color: z.string().min(1, "Couleur requise"),
   stock: z.coerce.number().int().min(0, "Stock invalide"),
   sku: z.string().min(1, "SKU requis"),

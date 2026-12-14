@@ -1,0 +1,90 @@
+/* Titre et texte du haut : apparition en rideau */
+main section h1 { animation: mh-rideau 1.4s cubic-bezier(.16,.84,.24,1) .2s both; }
+main section h1 + p { animation: mh-monte 1s ease-out .9s both; }
+main section h1 ~ a { animation: mh-monte 1s ease-out 1.15s both; }
+
+/* Bouton doré qui se remplit */
+main section h1 ~ a {
+  background: linear-gradient(var(--color-laiton), var(--color-laiton)) left / 0% 100% no-repeat;
+  transition: background-size .5s ease, color .4s;
+}
+main section h1 ~ a:hover { background-size: 100% 100%; }
+
+/* Liens du menu soulignés au survol */
+main > header nav a {
+  background: linear-gradient(var(--color-cuir), var(--color-cuir)) left bottom / 0% 2px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size .35s ease;
+}
+main > header nav a:hover { background-size: 100% 2px; }
+
+/* Trait doré sous les titres */
+main h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 2px;
+  margin: 18px auto 0;
+  background: var(--color-laiton);
+}
+
+/* Cartes produits */
+#collection a.group { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+#collection a.group:hover { transform: translateY(-12px); }
+#collection a.group > div { transition: box-shadow .5s; }
+#collection a.group:hover > div { box-shadow: 0 30px 50px -22px rgba(20,36,31,.5); }
+#collection a.group > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+  translate: -120% 0;
+}
+#collection a.group:hover > div::after { translate: 120% 0; transition: translate .9s ease; }
+
+/* Conseils de style et pointures */
+#style dl > div { transition: padding .35s; }
+#style dl > div:hover { padding-left: 24px; }
+#pointures > div > div { transition: background .3s, color .3s; }
+#pointures > div > div:hover { background: var(--color-noir); color: var(--color-laiton); }
+#pointures > div > div:hover p { color: inherit; }
+
+/* Grande bande de texte défilant */
+.mh-bande span {
+  font-family: var(--font-titre);
+  font-size: clamp(3rem, 8vw, 7rem);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-laiton);
+  padding: 0 2rem;
+}
+
+/* Apparition pendant le défilement (Chrome et Edge) */
+@supports (animation-timeline: view()) {
+  #collection h2, #collection a.group, #style h2, #style dl > div,
+  #pointures h2, #pointures > div > div {
+    animation: mh-monte linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+  main::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 60;
+    background: var(--color-laiton);
+    transform-origin: left;
+    animation: mh-progres linear both;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes mh-rideau { from { clip-path: inset(0 0 100% 0); translate: 0 40px; } to { clip-path: inset(0 0 -10% 0); translate: 0 0; } }
+@keyframes mh-monte { from { opacity: 0; translate: 0 50px; } to { opacity: 1; translate: 0 0; } }
+@keyframes mh-progres { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  main *, main::after { animation: none !important; transition: none !important; }
+}

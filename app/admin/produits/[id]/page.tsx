@@ -28,7 +28,7 @@ export default async function EditProductPage({
 
   return (
     <div>
-      <h1 className="mb-8 font-serif text-2xl italic">Modifier le produit</h1>
+      <h1 className="mb-8 font-serif text-2xl">Modifier le produit</h1>
       <ProductForm
         categories={categories}
         initial={{

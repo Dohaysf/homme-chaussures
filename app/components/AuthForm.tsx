@@ -3,14 +3,16 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { site } from "@/lib/config";
 
 type Props = {
   mode: "login" | "register";
   redirectTo: string;
 };
 
+const TITRE = "font-[family-name:var(--font-titre)]";
 const inputClass =
-  "w-full rounded-full border border-[#E9CFC9] bg-[#FFF8F3] px-5 py-3 text-sm outline-none transition focus:border-[#C9566F]";
+  "mt-2 w-full border-b border-sable bg-transparent py-3 outline-none transition focus:border-noir";
 
 export default function AuthForm({ mode, redirectTo }: Props) {
   const router = useRouter();
@@ -52,99 +54,68 @@ export default function AuthForm({ mode, redirectTo }: Props) {
       const data = await res.json().catch(() => ({}));
       setError(data.error || "Une erreur est survenue");
     } catch {
-      setError("Impossible de joindre le serveur, réessaie");
+      setError("Impossible de joindre le serveur, réessayez");
     }
 
     setLoading(false);
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#F6D5D0] via-[#FBE6DF] to-[#FFF8F3] px-6 py-12 text-[#3A2A2E]">
-      <div className="w-full max-w-sm">
-        <Link
-          href="/"
-          className="mb-6 block text-center text-xs uppercase tracking-[0.3em] text-[#A08A8E] hover:text-[#C9566F]"
-        >
+    <main className="grid min-h-screen md:grid-cols-2">
+      <aside className="flex flex-col justify-between gap-10 bg-noir px-8 py-10 text-fond lg:p-16">
+        <Link href="/" className={`${TITRE} text-3xl`}>{site.nom}</Link>
+        <p className={`${TITRE} max-w-md text-4xl leading-tight text-laiton md:text-5xl`}>
+          L’élégance se porte jusqu’au bout des pieds.
+        </p>
+        <Link href="/" className="text-sm text-sable hover:underline">
           ← Retour à la boutique
         </Link>
+      </aside>
 
-        <div className="rounded-3xl bg-white p-8 shadow-[0_8px_30px_rgba(201,86,111,0.15)]">
-          <p className="text-center font-serif text-3xl italic text-[#5E2536]">
+      <section className="flex items-center justify-center px-8 py-16">
+        <div className="w-full max-w-sm">
+          <h1 className={`${TITRE} text-4xl`}>
             {isRegister ? "Créer un compte" : "Connexion"}
-          </p>
-          <p className="mt-2 text-center text-xs uppercase tracking-widest text-[#C9566F]">
-            Maison Homme
-          </p>
+          </h1>
 
-          <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="mt-10 flex flex-col gap-6">
             {isRegister && (
-              <input
-                type="text"
-                required
-                autoComplete="name"
-                placeholder="Prénom et nom"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className={inputClass}
-              />
+              <label className="text-sm text-gris">
+                Prénom et nom
+                <input type="text" required autoComplete="name" value={name}
+                  onChange={(e) => setName(e.target.value)} className={inputClass} />
+              </label>
             )}
-
-            <input
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="Adresse email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={inputClass}
-            />
-
-            <div>
-              <input
-                type="password"
-                required
+            <label className="text-sm text-gris">
+              Adresse e-mail
+              <input type="email" required autoComplete="email" value={email}
+                onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+            </label>
+            <label className="text-sm text-gris">
+              Mot de passe{isRegister ? " (8 caractères minimum)" : ""}
+              <input type="password" required
                 minLength={isRegister ? 8 : undefined}
                 autoComplete={isRegister ? "new-password" : "current-password"}
-                placeholder="Mot de passe"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className={inputClass}
-              />
-              {isRegister && (
-                <p className="mt-2 px-2 text-xs text-[#A08A8E]">
-                  8 caractères minimum
-                </p>
-              )}
-            </div>
+                onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+            </label>
 
-            {error && (
-              <p className="text-center text-sm text-red-500">{error}</p>
-            )}
+            {error && <p className="text-sm text-red-600">{error}</p>}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="mt-2 rounded-full bg-[#C9566F] py-3.5 text-xs uppercase tracking-[0.25em] text-white shadow-[0_6px_18px_rgba(201,86,111,0.35)] transition hover:bg-[#B8445E] disabled:opacity-50"
-            >
-              {loading
-                ? "Un instant..."
-                : isRegister
-                ? "Créer mon compte"
-                : "Se connecter"}
+            <button type="submit" disabled={loading}
+              className="mt-2 bg-noir py-4 text-fond transition hover:bg-cuir disabled:opacity-50">
+              {loading ? "Un instant..." : isRegister ? "Créer mon compte" : "Se connecter"}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#7A5A60]">
+          <p className="mt-8 text-sm text-gris">
             {isRegister ? "Déjà un compte ?" : "Pas encore de compte ?"}{" "}
-            <Link
-              href={otherHref}
-              className="font-medium text-[#C9566F] hover:underline"
-            >
+            <Link href={otherHref} className="text-noir underline">
               {isRegister ? "Se connecter" : "Créer un compte"}
             </Link>
           </p>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

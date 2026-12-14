@@ -4,16 +4,17 @@ import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { site } from "@/lib/config";
 import CartIcon from "@/app/components/CartIcon";
+import FloatingShoe from "@/app/components/FloatingShoe";
+import Galerie from "@/app/components/Galerie";
+import Lumiere from "@/app/components/Lumiere";
+import HistoireAvis from "@/app/components/HistoireAvis";
 
 const TITRE = "font-[family-name:var(--font-titre)]";
 const H2 = `${TITRE} text-4xl sm:text-5xl`;
-const BOUTON = "inline-block px-9 py-4 font-medium transition";
-
-const BANDE = ["Richelieus", "Derbies", "Mocassins", "Bottines", "Baskets en cuir"];
 
 const OCCASIONS = [
-  ["Au bureau", "Un derby brun ou noir, avec un chino ou un costume."],
-  ["En cérémonie", "Un richelieu noir bien ciré, avec un costume sombre."],
+  ["Le bureau", "Un derby brun ou noir, avec un chino ou un costume."],
+  ["La cérémonie", "Un richelieu noir bien ciré, avec un costume sombre."],
   ["Le week-end", "Un mocassin ou une bottine en daim, avec un jean droit."],
 ];
 
@@ -29,14 +30,14 @@ const FAQ = [
   ["Et le daim ?", "Brossez-le à sec et évitez de le mouiller."],
 ];
 
-const euro = (value: unknown) =>
-  `${Number(value).toFixed(2).replace(".", ",")}\u00a0€`;
+const prix = (value: unknown) =>
+  `${Number(value).toFixed(2).replace(".", ",")}\u00a0MAD`;
 
 function Photo({ src, alt }: { src?: string; alt: string }) {
   if (!src) return <div aria-hidden="true" className="h-full w-full bg-sable" />;
   return (
     <Image src={src} alt={alt} fill unoptimized
-      className="object-cover transition duration-700 group-hover:scale-105" />
+      className="object-cover transition duration-1000 group-hover:scale-[1.03]" />
   );
 }
 
@@ -65,130 +66,122 @@ export default async function Home({
   return (
     <main className="min-h-screen overflow-x-clip">
       <CartIcon />
+      <Lumiere />
 
-      <div className="overflow-hidden bg-laiton py-2 text-sm text-noir">
-        <div className="animate-marquee flex">
-          {[...BANDE, ...BANDE, ...BANDE, ...BANDE].map((mot, i) => (
-            <span key={i} className="px-10">{mot}</span>
-          ))}
-        </div>
-      </div>
-
-      <header className="bg-noir px-6 pb-5 pt-20 text-fond sm:pt-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4">
-          <Link href="/" className={`${TITRE} text-4xl`}>{site.nom}</Link>
-          <nav className="flex flex-wrap justify-center gap-8 text-sable">
+      <header className="border-b border-sable px-6 pb-5 pt-20 sm:pt-8">
+        <div className="mx-auto grid max-w-6xl items-center gap-4 text-center lg:grid-cols-[1fr_auto_1fr]">
+          <nav className="flex justify-center gap-8 lg:justify-start">
             <Link href="#collection">Collection</Link>
-            <Link href="#style">Conseils de style</Link>
+            <Link href="#style">Le style</Link>
             <Link href="#pointures">Pointures</Link>
-            <Link href="/mes-commandes">Mes commandes</Link>
-            <Link href="/connexion">Connexion</Link>
+            <Link href="#histoire">Histoire</Link>
+            <Link href="#avis">Avis</Link>
           </nav>
+          <Link href="/" className={`${TITRE} order-first text-4xl lg:order-none`}>
+            {site.nom}
+          </Link>
+          <div className="hidden lg:block" />
         </div>
       </header>
 
-      <section className="bg-noir px-6 pb-24 pt-12 text-fond">
-        <div className="mx-auto grid max-w-6xl items-center gap-16 md:grid-cols-2">
-          <div>
-            <h1 className={`${TITRE} text-5xl leading-tight sm:text-7xl`}>
-              L’allure d’un homme se remarque à ses souliers.
-            </h1>
-            <p className="mt-6 max-w-md text-sable">{site.description}</p>
-            <Link href="#collection" className={`${BOUTON} mt-10 bg-laiton text-noir hover:bg-fond`}>
-              Découvrir la collection
-            </Link>
-          </div>
-          <Link
-            href={featured ? `/produits/${featured.slug}` : "#collection"}
-            className="group block border border-laiton p-3"
-          >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
-              <Photo src={featured?.images[0]?.url} alt={featured?.name ?? ""} />
-            </div>
-            {featured && (
-              <p className={`${TITRE} py-3 text-center text-2xl`}>
-                {featured.name}, {euro(featured.price)}
-              </p>
-            )}
+      <section className="grid bg-noir text-fond md:min-h-[82vh] md:grid-cols-2">
+        <div className="flex flex-col justify-center px-8 py-20 lg:px-20">
+          <h1 className={`${TITRE} max-w-xl text-5xl leading-[1.1] sm:text-6xl`}>
+            L’élégance se porte jusqu’au bout des pieds.
+          </h1>
+          <p className="mt-8 max-w-md text-lg text-sable">{site.description}</p>
+          <Link href="#collection"
+            className="mt-12 self-start border border-laiton px-10 py-4 transition hover:bg-laiton hover:text-noir">
+            Découvrir la collection
           </Link>
         </div>
+        <FloatingShoe href={featured ? `/produits/${featured.slug}` : "#collection"} />
       </section>
 
-      <section id="collection" className="mx-auto max-w-6xl px-6 py-24 text-center">
+      <Galerie
+        items={all
+          .filter((p) => p.images[0])
+          .map((p) => ({ slug: p.slug, name: p.name, image: p.images[0].url }))}
+      />
+
+      <section id="collection" className="mx-auto max-w-6xl px-6 py-28 text-center">
         <h2 className={H2}>La collection</h2>
         <nav aria-label="Filtrer par catégorie" className="mt-8 flex flex-wrap justify-center gap-8">
           {filters.map((f) => (
-            <Link
-              key={f.name}
+            <Link key={f.name}
               href={f.slug ? `/?categorie=${f.slug}#collection` : "/#collection"}
-              className={`border-b-2 pb-1 ${(categorie ?? "") === f.slug ? "border-cuir text-cuir" : "border-transparent"}`}
-            >
+              className={`border-b pb-1 ${(categorie ?? "") === f.slug ? "border-noir" : "border-transparent text-gris"}`}>
               {f.name}
             </Link>
           ))}
         </nav>
         {shown.length === 0 && (
-          <p className="mt-12 text-gris">Les premières paires arrivent bientôt.</p>
+          <p className="mt-16 text-gris">Les premières paires arrivent bientôt.</p>
         )}
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-3">
-          {shown.map((p) => (
-            <Link key={p.id} href={`/produits/${p.slug}`} className="group block">
-              <div className="relative aspect-[4/5] overflow-hidden bg-sable">
-                <Photo src={p.images[0]?.url} alt={p.name} />
-                {p.variants.every((v) => v.stock === 0) && (
-                  <span className="absolute left-0 top-0 bg-noir px-3 py-1 text-sm text-fond">Épuisé</span>
-                )}
-              </div>
-              <p className={`${TITRE} mt-4 text-2xl`}>{p.name}</p>
-              <p className="mt-1 text-cuir">{euro(p.price)}</p>
-            </Link>
-          ))}
+        <div className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((p) => {
+            const couleurs = [...new Set(p.variants.map((v) => v.color))];
+            return (
+              <Link key={p.id} href={`/produits/${p.slug}`} className="group block">
+                <div className="relative aspect-[4/5] overflow-hidden bg-sable">
+                  <Photo src={p.images[0]?.url} alt={p.name} />
+                  {p.variants.every((v) => v.stock === 0) && (
+                    <span className="absolute left-0 top-0 bg-noir px-4 py-1.5 text-sm text-fond">Épuisé</span>
+                  )}
+                </div>
+                <p className={`${TITRE} mt-5 text-2xl`}>{p.name}</p>
+                <p className="mt-1 text-sm text-gris">{couleurs.join(", ")}</p>
+                <p className="mt-2">{prix(p.price)}</p>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      <section id="style" className="bg-sable px-6 py-24">
-        <div className="mx-auto max-w-6xl">
-          <h2 className={H2}>La bonne paire au bon moment</h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
+      <section id="style" className="bg-noir px-6 py-28 text-fond">
+        <div className="mx-auto max-w-4xl">
+          <h2 className={`${H2} text-center`}>La bonne paire au bon moment</h2>
+          <dl className="mt-14 divide-y divide-laiton/40 border-y border-laiton/40">
             {OCCASIONS.map(([titre, texte]) => (
-              <div key={titre} className="border-t-2 border-cuir pt-5">
-                <h3 className={`${TITRE} text-2xl`}>{titre}</h3>
-                <p className="mt-3 text-gris">{texte}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="pointures" className="mx-auto grid max-w-6xl gap-16 px-6 py-24 md:grid-cols-2">
-        <div>
-          <h2 className={H2}>Guide des pointures</h2>
-          <p className="mt-4 text-gris">Mesurez votre pied en fin de journée. Valeurs indicatives.</p>
-          <dl className="mt-8 grid grid-cols-4 gap-px bg-sable">
-            {POINTURES.map(([eu, cm]) => (
-              <div key={eu} className="bg-fond py-4 text-center">
-                <dt className={`${TITRE} text-2xl`}>{eu}</dt>
-                <dd className="text-sm text-gris">{cm} cm</dd>
+              <div key={titre} className="grid gap-2 py-8 sm:grid-cols-[1fr_1.5fr] sm:items-center">
+                <dt className={`${TITRE} text-3xl text-laiton`}>{titre}</dt>
+                <dd className="text-sable">{texte}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div>
-          <h2 className={H2}>Vos questions</h2>
-          <div className="mt-8 divide-y divide-sable border-y border-sable">
-            {FAQ.map(([q, a]) => (
-              <details key={q} className="py-5">
-                <summary className="cursor-pointer font-medium">{q}</summary>
-                <p className="mt-3 text-gris">{a}</p>
-              </details>
-            ))}
-          </div>
+      </section>
+
+      <section id="pointures" className="mx-auto max-w-6xl px-6 py-28 text-center">
+        <h2 className={H2}>Trouvez votre pointure</h2>
+        <p className="mt-4 text-gris">Mesurez votre pied en fin de journée. Valeurs indicatives.</p>
+        <div className="mt-12 grid grid-cols-4 gap-y-6 md:grid-cols-8">
+          {POINTURES.map(([eu, cm]) => (
+            <div key={eu} className="border-l border-t border-noir pb-2 pt-6 last:border-r">
+              <p className={`${TITRE} text-3xl`}>{eu}</p>
+              <p className="mt-1 text-sm text-gris">{cm} cm</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <footer className="border-t-4 border-laiton bg-noir px-6 py-14 text-center text-sable">
+      <section className="mx-auto max-w-3xl px-6 pb-28">
+        <h2 className={`${H2} text-center`}>Vos questions</h2>
+        <div className="mt-10 divide-y divide-sable border-y border-sable">
+          {FAQ.map(([q, a]) => (
+            <details key={q} className="py-6">
+              <summary className="cursor-pointer">{q}</summary>
+              <p className="mt-3 text-gris">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <HistoireAvis />
+
+      <footer className="bg-noir px-6 py-16 text-center text-sable">
         <p className={`${TITRE} text-3xl text-fond`}>{site.nom}</p>
-        <p className="mt-3 text-sm">© {new Date().getFullYear()} {site.nom}</p>
+        <p className="mt-4 text-sm">© {new Date().getFullYear()} {site.nom}</p>
       </footer>
     </main>
   );

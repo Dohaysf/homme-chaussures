@@ -3,15 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { STATUS_LABELS, STATUS_STYLES } from "@/lib/orderStatus";
 import Link from "next/link";
+import { formatPrice } from "@/lib/currency";
 export const dynamic = "force-dynamic";
-
-
-const REVENUE_STATUSES = [
-  "PAID",
-  "PROCESSING",
-  "SHIPPED",
-  "DELIVERED",
-] as const;
 
 type IconName =
   | "package"
@@ -26,13 +19,7 @@ type IconName =
   | "clock"
   | "external"
   | "check";
-
-const money = (value: number) =>
-  value.toLocaleString("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: 2,
-  });
+const money = (value: number) => formatPrice(value);
 
 const formatNumber = (value: number) =>
   value.toLocaleString("fr-FR");
@@ -166,9 +153,9 @@ function SectionTitle({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
       <div>
-        <div className="mb-3 flex items-center gap-3">
+        <div className="mb-2 flex items-center gap-3">
           <span className="h-px w-7 bg-[#C4A17C]" />
           <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#A16A78]">
             {eyebrow}
@@ -250,7 +237,7 @@ function Sparkline({
   return (
     <svg
       viewBox="0 0 140 46"
-      className="h-12 w-full"
+      className="h-8 w-full"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
@@ -297,17 +284,17 @@ function StatCard({
 }) {
   return (
     <article
-      className="group relative flex min-h-[240px] flex-col overflow-hidden rounded-[20px] border border-[#ECE3DE] p-5 shadow-[0_8px_28px_rgba(62,34,43,0.035)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(62,34,43,0.09)]"
+      className="group relative flex min-h-[178px] flex-col overflow-hidden rounded-[22px] border border-[#e3dbcd] p-4 shadow-[0_7px_22px_rgba(62,34,43,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(62,34,43,0.10)] sm:p-[18px]"
       style={{ background }}
     >
       <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full border border-white/60 transition-transform duration-500 group-hover:scale-125" />
 
       <div className="relative flex items-start justify-between gap-3">
         <div
-          className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/65"
+          className="flex h-10 w-10 items-center justify-center rounded-sm bg-white/75 shadow-sm"
           style={{ color }}
         >
-          <Icon name={icon} size={24} />
+          <Icon name={icon} size={21} />
         </div>
 
         {change !== undefined && (
@@ -315,22 +302,22 @@ function StatCard({
         )}
       </div>
 
-      <p className="relative mt-5 text-[11px] font-semibold text-[#6D5558]">
+      <p className="relative mt-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5f615b]">
         {label}
       </p>
 
-      <p className="relative mt-1 break-words font-[family-name:var(--font-display)] text-[32px] leading-tight tracking-tight text-[#35262A] sm:text-[35px]">
+      <p className="relative mt-0.5 break-words font-[family-name:var(--font-display)] text-[29px] leading-tight tracking-tight text-[#14241f] sm:text-[32px]">
         {value}
       </p>
 
-      <p className="relative mt-1 text-[10px] text-[#94827D]">
+      <p className="relative mt-0.5 text-[9px] text-[#81766D]">
         {description}
       </p>
 
-      <div className="relative mt-auto pt-4">
+      <div className="relative mt-auto pt-2">
         <Sparkline values={values} color={color} />
 
-        <div className="mt-2 flex items-center justify-between border-t border-[#D9C9C3]/40 pt-3">
+        <div className="mt-1 flex items-center justify-between border-t border-[#e3dbcd]/45 pt-2">
           <span className="text-[10px] text-[#9B8580]">
             Activité récente
           </span>
@@ -367,7 +354,7 @@ function RevenueChart({
   values: number[];
 }) {
   const width = 700;
-  const height = 230;
+  const height = 190;
   const left = 15;
   const right = 15;
   const top = 20;
@@ -419,12 +406,12 @@ function RevenueChart({
           >
             <stop
               offset="0%"
-              stopColor="#9C5063"
+              stopColor="#7d4f2c"
               stopOpacity=".25"
             />
             <stop
               offset="100%"
-              stopColor="#9C5063"
+              stopColor="#7d4f2c"
               stopOpacity=".01"
             />
           </linearGradient>
@@ -441,7 +428,7 @@ function RevenueChart({
                 y1={y}
                 x2={width - right}
                 y2={y}
-                stroke="#EEE7E3"
+                stroke="#e3dbcd"
                 strokeDasharray="4 5"
               />
             );
@@ -456,7 +443,7 @@ function RevenueChart({
         <path
           d={line}
           fill="none"
-          stroke="#873C51"
+          stroke="#14241f"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -472,7 +459,7 @@ function RevenueChart({
                 ? 5
                 : 3
             }
-            fill="#873C51"
+            fill="#14241f"
             stroke="white"
             strokeWidth="2"
           />
@@ -538,14 +525,14 @@ function DonutChart({
           .join(", ");
 
   return (
-    <div className="flex flex-col items-center gap-7 sm:flex-row">
+    <div className="flex flex-col items-center gap-5 sm:flex-row">
       <div
-        className="relative h-[175px] w-[175px] shrink-0 rounded-full"
+        className="relative h-[145px] w-[145px] shrink-0 rounded-full"
         style={{
           background: `conic-gradient(${gradient})`,
         }}
       >
-        <div className="absolute inset-[30px] flex flex-col items-center justify-center rounded-full bg-white">
+        <div className="absolute inset-[25px] flex flex-col items-center justify-center rounded-full bg-[#f7f5f0]">
           <span className="font-[family-name:var(--font-display)] text-[31px] text-[#402A30]">
             {formatNumber(total)}
           </span>
@@ -556,7 +543,7 @@ function DonutChart({
         </div>
       </div>
 
-      <div className="w-full flex-1 space-y-4">
+      <div className="w-full flex-1 space-y-3">
         {data.map((item) => (
           <div
             key={item.label}
@@ -609,37 +596,37 @@ function ActionCard({
   return (
     <Link
       href={href}
-      className={`group relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-[20px] border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(75,46,46,0.1)] ${
+      className={`group relative flex min-h-[165px] flex-col justify-between overflow-hidden rounded-[22px] border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(75,46,46,0.12)] ${
         featured
-          ? "border-[#793B4D] bg-gradient-to-br from-[#864559] to-[#5C2C3C] text-white"
-          : "border-[#ECE3DD] bg-white text-[#3D2A30] hover:border-[#CDAF9F]"
+          ? "border-[#14241f] bg-gradient-to-br from-[#7d4f2c] to-[#14241f] text-white"
+          : "border-[#e3dbcd] bg-[#f7f5f0] text-[#14241f] hover:border-[#c4a46a]"
       }`}
     >
       <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-current opacity-10 transition-transform duration-500 group-hover:scale-125" />
 
       <div className="relative flex items-start justify-between">
         <div
-          className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
+          className={`flex h-12 w-12 items-center justify-center rounded-sm ${
             featured
               ? "bg-white/15 text-[#F1D3B9]"
-              : "bg-[#F8EBEE] text-[#914B5E]"
+              : "bg-[#EEE5D9] text-[#7d4f2c]"
           }`}
         >
           <Icon name={icon} size={23} />
         </div>
 
         <span
-          className={`font-[family-name:var(--font-display)] text-3xl italic ${
+          className={`font-[family-name:var(--font-display)] text-3xl ${
             featured
               ? "text-white/30"
-              : "text-[#E5D4CD]"
+              : "text-[#e3dbcd]"
           }`}
         >
           {number}
         </span>
       </div>
 
-      <div className="relative mt-6">
+      <div className="relative mt-4">
         <h3 className="font-[family-name:var(--font-display)] text-[24px]">
           {title}
         </h3>
@@ -648,7 +635,7 @@ function ActionCard({
           className={`mt-2 text-[11px] leading-6 ${
             featured
               ? "text-white/65"
-              : "text-[#A09289]"
+              : "text-[#81766D]"
           }`}
         >
           {description}
@@ -657,8 +644,8 @@ function ActionCard({
         <div
           className={`mt-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] ${
             featured
-              ? "text-[#F0D0B5]"
-              : "text-[#8C4A5D]"
+              ? "text-[#E8D5A6]"
+              : "text-[#7d4f2c]"
           }`}
         >
           Découvrir
@@ -735,13 +722,15 @@ export default async function AdminDashboard() {
 
     withRetry(() =>
       prisma.order.aggregate({
-        _sum: {
-          total: true,
-        },
+        _sum: { total: true },
         where: {
-          status: {
-            in: [...REVENUE_STATUSES],
-          },
+          OR: [
+            { paymentMethod: "COD", status: "DELIVERED" },
+            {
+              paymentMethod: "ONLINE",
+              status: { in: ["PAID", "PROCESSING", "SHIPPED", "DELIVERED"] },
+            },
+          ],
         },
       })
     ),
@@ -777,9 +766,13 @@ export default async function AdminDashboard() {
           createdAt: {
             gte: start30Days,
           },
-          status: {
-            in: [...REVENUE_STATUSES],
-          },
+          OR: [
+            { paymentMethod: "COD", status: "DELIVERED" },
+            {
+              paymentMethod: "ONLINE",
+              status: { in: ["PAID", "PROCESSING", "SHIPPED", "DELIVERED"] },
+            },
+          ],
         },
         select: {
           total: true,
@@ -798,9 +791,13 @@ export default async function AdminDashboard() {
             gte: startPrevious30,
             lt: start30Days,
           },
-          status: {
-            in: [...REVENUE_STATUSES],
-          },
+          OR: [
+            { paymentMethod: "COD", status: "DELIVERED" },
+            {
+              paymentMethod: "ONLINE",
+              status: { in: ["PAID", "PROCESSING", "SHIPPED", "DELIVERED"] },
+            },
+          ],
         },
       })
     ),
@@ -969,13 +966,13 @@ export default async function AdminDashboard() {
   );
 
   const statusColors = [
-    "#607D67",
-    "#B48B59",
-    "#D39C99",
-    "#8E4257",
-    "#D9BDA1",
-    "#8293B4",
-    "#9C8B9B",
+    "#7d4f2c",
+    "#c4a46a",
+    "#7B8B70",
+    "#C88E8D",
+    "#e3dbcd",
+    "#9A7B86",
+    "#A8B59D",
   ];
 
   const statusData = allOrderStatuses.map(
@@ -1003,52 +1000,52 @@ export default async function AdminDashboard() {
   ).format(now);
 
   return (
-    <main className="relative min-h-screen min-w-0 overflow-hidden bg-[#FAF8F5] text-[#39292D]">
+    <main className="relative min-h-screen min-w-0 overflow-hidden bg-[#f7f5f0] text-[#14241f]">
       {/* FOND */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-50"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 95% 0%, #F3E5E3 0%, transparent 27%), radial-gradient(circle at 0% 85%, #F5ECE3 0%, transparent 30%)",
+            "radial-gradient(circle at 95% 0%, #ece6da 0%, transparent 27%), radial-gradient(circle at 0% 85%, #DFE5D8 0%, transparent 30%)",
         }}
       />
 
-      <div className="relative mx-auto max-w-[1600px] space-y-9 px-4 py-7 sm:px-7 lg:px-9 xl:px-10">
+      <div className="relative mx-auto max-w-[1480px] space-y-6 px-4 py-5 sm:px-6 lg:px-8 xl:px-9">
         {/* HEADER */}
-        <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <div className="mb-3 flex items-center gap-3">
               <span className="h-px w-8 bg-[#C4A17C]" />
 
-              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#9C5B6B]">
+              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#7d4f2c]">
                 Maison Homme
               </p>
             </div>
 
-            <h1 className="font-[family-name:var(--font-display)] text-[38px] leading-tight tracking-tight text-[#39272D] sm:text-[48px]">
+            <h1 className="font-[family-name:var(--font-display)] text-[32px] leading-tight tracking-tight text-[#14241f] sm:text-[40px]">
               Bonjour,{" "}
-              <span className="italic text-[#98586B]">
+              <span className="italic text-[#7d4f2c]">
                 bienvenue.
               </span>
             </h1>
 
-            <p className="mt-2 text-[12px] leading-6 text-[#A08D86]">
+            <p className="mt-1 text-[11px] leading-5 text-[#5f615b]">
               Voici ce qui se passe dans votre boutique aujourd'hui.
             </p>
           </div>
 
-          <div className="flex w-fit items-center gap-3 rounded-2xl border border-[#EAE0DA] bg-white/85 px-5 py-3.5 shadow-[0_6px_22px_rgba(75,46,46,0.035)]">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8EDEF] text-[#965369]">
+          <div className="flex w-fit items-center gap-2.5 rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-2.5 shadow-[0_6px_18px_rgba(75,46,46,0.04)]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ece6da] text-[#7d4f2c]">
               <Icon name="calendar" size={19} />
             </div>
 
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-[#A08E86]">
+              <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-[#81766D]">
                 Aujourd'hui
               </p>
 
-              <p className="mt-1 text-[11px] font-semibold capitalize text-[#543B40]">
+              <p className="mt-1 text-[11px] font-semibold capitalize text-[#14241f]">
                 {todayLabel}
               </p>
             </div>
@@ -1056,40 +1053,40 @@ export default async function AdminDashboard() {
         </header>
 
         {/* HERO PREMIUM */}
-        <section className="relative isolate min-h-[330px] overflow-hidden rounded-[24px] bg-[#F2E5DD] shadow-[0_14px_35px_rgba(77,43,49,0.07)]">
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FFF9F5] via-[#F8ECE5] to-[#E5C8BB]" />
+        <section className="relative isolate min-h-[220px] overflow-hidden rounded-[26px] border border-[#c4a46a]/45 bg-[#ece6da] shadow-[0_12px_28px_rgba(77,43,49,0.07)]">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f7f5f0] via-[#ece6da] to-[#E2E8DC]" />
 
-          <div className="absolute -right-20 -top-28 h-[400px] w-[400px] rounded-full bg-[#E3BFAE]/50 blur-3xl" />
+          <div className="absolute -right-20 -top-28 h-[400px] w-[400px] rounded-full bg-[#ece6da]/70 blur-3xl" />
 
-          <div className="absolute right-[8%] top-[-70px] hidden h-[400px] w-[400px] rotate-12 rounded-[80px] border border-[#B88678]/20 lg:block" />
+          <div className="absolute right-[10%] top-[-90px] hidden h-[360px] w-[260px] rounded-t-[999px] rounded-b-[36px] border border-[#c4a46a]/45 lg:block" />
 
-          <div className="absolute right-[12%] top-[-30px] hidden h-[330px] w-[330px] rotate-12 rounded-[70px] border border-[#B88678]/20 lg:block" />
+          <div className="absolute right-[13%] top-[-65px] hidden h-[310px] w-[220px] -rotate-3 rounded-t-[999px] rounded-b-[30px] border border-[#c4a46a]/35 lg:block" />
 
-          <div className="absolute bottom-[-110px] right-[5%] h-[290px] w-[290px] rounded-full bg-[#C89587]/20 blur-2xl" />
+          <div className="absolute bottom-[-110px] right-[5%] h-[290px] w-[290px] rounded-full bg-[#B9C4AE]/45 blur-2xl" />
 
-          <div className="relative z-10 flex min-h-[330px] items-center justify-between gap-8 px-7 py-10 sm:px-11 lg:px-12">
+          <div className="relative z-10 flex min-h-[220px] items-center justify-between gap-6 px-6 py-6 sm:px-9 lg:px-10">
             <div className="max-w-[650px]">
-              <div className="mb-5 flex items-center gap-3">
-                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9A5365]">
+              <div className="mb-3 flex items-center gap-3">
+                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7d4f2c]">
                   Votre espace de gestion
                 </span>
 
                 <span className="h-px w-12 bg-[#C5A27C]" />
               </div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-[43px] italic leading-[1.08] tracking-tight text-[#4C2935] sm:text-[57px] xl:text-[68px]">
+              <h2 className="font-[family-name:var(--font-display)] text-[36px] leading-[1.04] tracking-tight text-[#14241f] sm:text-[45px] xl:text-[50px]">
                 Tableau de bord
               </h2>
 
-              <p className="mt-5 max-w-[440px] text-[13px] leading-7 text-[#846B68]">
+              <p className="mt-3 max-w-[420px] text-[12px] leading-6 text-[#5f615b]">
                 Gérez votre boutique, suivez vos performances
                 et faites grandir votre univers avec élégance.
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 <Link
                   href="/admin/produits/nouveau"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#76384B] px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_8px_20px_rgba(100,46,62,0.15)] transition hover:bg-[#552A39]"
+                  className="group inline-flex items-center gap-3 rounded-sm bg-[#14241f] px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_8px_20px_rgba(100,46,62,0.15)] transition hover:bg-[#7d4f2c]"
                 >
                   <Icon name="plus" size={16} />
 
@@ -1102,7 +1099,7 @@ export default async function AdminDashboard() {
 
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#D8B8A8] bg-white/70 px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#773D4C] transition hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-sm border border-[#c4a46a]/70 bg-white/70 px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#14241f] transition hover:bg-white"
                 >
                   Voir la boutique
 
@@ -1112,21 +1109,21 @@ export default async function AdminDashboard() {
             </div>
 
             {/* ELEMENT DECORATIF */}
-            <div className="relative hidden h-[230px] w-[270px] shrink-0 items-center justify-center xl:flex">
-              <div className="absolute h-[210px] w-[210px] rotate-12 rounded-[35px] border border-[#9F6B63]/30 bg-white/25 shadow-[0_20px_40px_rgba(104,61,61,0.06)]" />
+            <div className="relative hidden h-[190px] w-[230px] shrink-0 items-center justify-center lg:flex">
+              <div className="absolute h-[176px] w-[142px] rounded-t-[999px] rounded-b-[24px] border border-[#c4a46a]/75 bg-[#f7f5f0]/65 shadow-[0_14px_28px_rgba(104,61,61,0.06)]" />
 
-              <div className="absolute h-[175px] w-[175px] -rotate-6 rounded-[25px] border border-white/70 bg-[#FFF8F2]/75 shadow-xl" />
+              <div className="absolute h-[158px] w-[126px] -rotate-3 rounded-t-[999px] rounded-b-[20px] border border-[#c4a46a]/45 bg-[#DFE5D8]/75 shadow-lg" />
 
-              <div className="relative text-center">
-                <p className="font-[family-name:var(--font-display)] text-[54px] italic text-[#8C4C5D]">
-                  D&E
+              <div className="relative mt-3 text-center">
+                <p className="font-[family-name:var(--font-display)] text-[46px] text-[#14241f]">
+                  MH
                 </p>
 
-                <span className="block text-[8px] uppercase tracking-[0.27em] text-[#A17C76]">
+                <span className="block text-[8px] uppercase tracking-[0.22em] text-[#5f615b]">
                   Maison Homme
                 </span>
 
-                <span className="mt-3 block text-2xl text-[#B89168]">
+                <span className="mt-3 block text-2xl text-[#c4a46a]">
                   ✧
                 </span>
               </div>
@@ -1148,8 +1145,8 @@ export default async function AdminDashboard() {
               value={formatNumber(productCount)}
               description="Articles dans votre catalogue"
               icon="package"
-              color="#913E52"
-              background="linear-gradient(135deg,#FFF7F7,#F9E8E9)"
+              color="#7d4f2c"
+              background="linear-gradient(135deg,#FCF4EF 0%,#F1DCD8 100%)"
               values={productSpark}
               change={productsChange}
               href="/admin/produits"
@@ -1160,8 +1157,8 @@ export default async function AdminDashboard() {
               value={formatNumber(orderCount)}
               description="Commandes enregistrées"
               icon="bag"
-              color="#AA7D44"
-              background="linear-gradient(135deg,#FFFAF3,#F4E8D7)"
+              color="#9A713D"
+              background="linear-gradient(135deg,#FCF8ED 0%,#EDE0C5 100%)"
               values={orderSpark}
               change={ordersChange}
               href="/admin/commandes"
@@ -1172,8 +1169,8 @@ export default async function AdminDashboard() {
               value={formatNumber(clientCount)}
               description="Clients inscrits"
               icon="users"
-              color="#5D7B67"
-              background="linear-gradient(135deg,#F7FAF6,#E6EDE5)"
+              color="#687B60"
+              background="linear-gradient(135deg,#F5F7EF 0%,#DFE7D8 100%)"
               values={clientSpark}
               change={clientsChange}
             />
@@ -1181,10 +1178,10 @@ export default async function AdminDashboard() {
             <StatCard
               label="Chiffre d'affaires"
               value={money(totalRevenue)}
-              description="Commandes payées et suivantes"
+              description="Montants encaissés"
               icon="coins"
-              color="#913E52"
-              background="linear-gradient(135deg,#FFF8F7,#F8E8EA)"
+              color="#14241f"
+              background="linear-gradient(135deg,#F9F0E9 0%,#E8D2D0 100%)"
               values={revenueSpark}
               change={revenueChange}
             />
@@ -1205,81 +1202,81 @@ export default async function AdminDashboard() {
             description="Comprenez vos ventes et le parcours de vos commandes."
           />
 
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.25fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.25fr_1fr]">
             {/* REVENUE */}
-            <article className="min-w-0 rounded-[22px] border border-[#EDE4DE] bg-white p-6 shadow-[0_8px_28px_rgba(62,34,43,0.035)] sm:p-7">
+            <article className="min-w-0 rounded-[22px] border border-[#e3dbcd] bg-[#f7f5f0] p-5 shadow-[0_8px_24px_rgba(62,34,43,0.045)] sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8EDEF] text-[#914B5D]">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ece6da] text-[#7d4f2c]">
                       <Icon name="chart" size={20} />
                     </div>
 
-                    <h3 className="font-[family-name:var(--font-display)] text-[23px] text-[#412D33]">
+                    <h3 className="font-[family-name:var(--font-display)] text-[21px] text-[#14241f]">
                       Chiffre d'affaires
                     </h3>
                   </div>
 
-                  <p className="mt-5 font-[family-name:var(--font-display)] text-[34px] leading-tight text-[#412D33]">
+                  <p className="mt-3 font-[family-name:var(--font-display)] text-[30px] leading-tight text-[#14241f]">
                     {money(revenue30)}
                   </p>
 
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <ChangeBadge value={revenueChange} />
 
-                    <span className="text-[10px] text-[#A08F87]">
+                    <span className="text-[10px] text-[#81766D]">
                       par rapport aux 30 jours précédents
                     </span>
                   </div>
                 </div>
 
-                <span className="rounded-full border border-[#EDE4DE] bg-[#FCFAF8] px-4 py-2 text-[10px] text-[#8F7C75]">
+                <span className="rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-2 text-[10px] text-[#5f615b]">
                   30 derniers jours
                 </span>
               </div>
 
-              <div className="mt-7">
+              <div className="mt-4">
                 <RevenueChart values={revenueSpark} />
               </div>
 
-              <div className="mt-5 flex items-center gap-2 border-t border-[#F0E9E4] pt-4">
+              <div className="mt-4 flex items-center gap-2 border-t border-[#e3dbcd] pt-3">
                 <span className="h-2 w-2 rounded-full bg-[#914B5D]" />
 
-                <p className="text-[10px] text-[#A08F87]">
+                <p className="text-[10px] text-[#81766D]">
                   Évolution quotidienne des 7 derniers jours
                 </p>
               </div>
             </article>
 
             {/* STATUTS */}
-            <article className="min-w-0 rounded-[22px] border border-[#EDE4DE] bg-white p-6 shadow-[0_8px_28px_rgba(62,34,43,0.035)] sm:p-7">
+            <article className="min-w-0 rounded-[22px] border border-[#e3dbcd] bg-[#f7f5f0] p-5 shadow-[0_8px_24px_rgba(62,34,43,0.045)] sm:p-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F6EEE4] text-[#B58B5B]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEE5D9] text-[#c4a46a]">
                   <Icon name="bag" size={20} />
                 </div>
 
                 <div>
-                  <h3 className="font-[family-name:var(--font-display)] text-[23px] text-[#412D33]">
+                  <h3 className="font-[family-name:var(--font-display)] text-[23px] text-[#14241f]">
                     Répartition des commandes
                   </h3>
 
-                  <p className="mt-1 text-[10px] text-[#A08F87]">
+                  <p className="mt-1 text-[10px] text-[#81766D]">
                     Selon leur statut actuel
                   </p>
                 </div>
               </div>
 
-              <div className="mt-9">
+              <div className="mt-5">
                 <DonutChart data={statusData} />
               </div>
 
-              <div className="mt-9 flex items-center justify-between border-t border-[#F0E9E4] pt-5">
+              <div className="mt-5 flex items-center justify-between border-t border-[#e3dbcd] pt-3">
                 <div>
-                  <p className="text-[10px] text-[#A08F87]">
+                  <p className="text-[10px] text-[#81766D]">
                     Total des commandes
                   </p>
 
-                  <p className="mt-1 font-[family-name:var(--font-display)] text-[25px] text-[#412D33]">
+                  <p className="mt-1 font-[family-name:var(--font-display)] text-[25px] text-[#14241f]">
                     {formatNumber(orderCount)}
                   </p>
                 </div>
@@ -1287,7 +1284,7 @@ export default async function AdminDashboard() {
                 <Link
                   href="/admin/commandes"
                   aria-label="Voir les commandes"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8EDEF] text-[#914B5D] transition hover:bg-[#914B5D] hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8EDEF] text-[#7d4f2c] transition hover:bg-[#7d4f2c] hover:text-white"
                 >
                   <Icon name="arrow" size={18} />
                 </Link>
@@ -1316,10 +1313,10 @@ export default async function AdminDashboard() {
             }
           />
 
-          <div className="overflow-hidden rounded-[22px] border border-[#EDE4DE] bg-white shadow-[0_8px_28px_rgba(62,34,43,0.035)]">
-            <div className="flex items-center justify-between border-b border-[#F0E8E3] px-6 py-5 sm:px-8">
+          <div className="overflow-hidden rounded-[22px] border border-[#e3dbcd] bg-[#f7f5f0] shadow-[0_8px_24px_rgba(62,34,43,0.045)]">
+            <div className="flex items-center justify-between border-b border-[#e3dbcd] px-5 py-4 sm:px-7">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8EDEF] text-[#914B5D]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8EDEF] text-[#7d4f2c]">
                   <Icon name="clock" size={20} />
                 </div>
 
@@ -1328,13 +1325,13 @@ export default async function AdminDashboard() {
                     Activité récente
                   </h3>
 
-                  <p className="mt-1 text-[10px] text-[#A08F87]">
+                  <p className="mt-1 text-[10px] text-[#81766D]">
                     Suivi de vos ventes
                   </p>
                 </div>
               </div>
 
-              <span className="rounded-full bg-[#F9F1ED] px-3 py-1.5 text-[10px] font-semibold text-[#9A6770]">
+              <span className="rounded-full bg-[#ece6da] px-3 py-1.5 text-[10px] font-semibold text-[#7d4f2c]">
                 {recentOrders.length} commande
                 {recentOrders.length > 1 ? "s" : ""}
               </span>
@@ -1342,21 +1339,21 @@ export default async function AdminDashboard() {
 
             {recentOrders.length === 0 ? (
               <div className="flex flex-col items-center px-6 py-20 text-center">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#F9EEEC] text-[#A96D7D]">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#ece6da] text-[#7d4f2c]">
                   <Icon name="bag" size={32} />
                 </div>
 
-                <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl italic text-[#50343D]">
+                <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl text-[#14241f]">
                   Une belle histoire commence ici...
                 </h3>
 
-                <p className="mt-3 text-xs text-[#A08F87]">
+                <p className="mt-3 text-xs text-[#81766D]">
                   Vos premières commandes apparaîtront ici.
                 </p>
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[1.2fr_1.5fr_1fr_1.2fr_1fr_20px] gap-4 border-b border-[#F0E8E3] bg-[#FCF9F7] px-8 py-4 lg:grid">
+                <div className="hidden grid-cols-[1.2fr_1.5fr_1fr_1.2fr_1fr_20px] gap-4 border-b border-[#e3dbcd] bg-[#f7f5f0] px-8 py-4 lg:grid">
                   {[
                     "Commande",
                     "Client",
@@ -1367,7 +1364,7 @@ export default async function AdminDashboard() {
                   ].map((heading, index) => (
                     <span
                       key={index}
-                      className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#A18E87]"
+                      className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#81766D]"
                     >
                       {heading}
                     </span>
@@ -1379,10 +1376,10 @@ export default async function AdminDashboard() {
                     <Link
                       key={order.id}
                       href={`/admin/commandes/${order.id}`}
-                      className="group grid grid-cols-1 gap-4 px-6 py-5 transition-colors hover:bg-[#FDF8F6] sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.2fr_1.5fr_1fr_1.2fr_1fr_20px] lg:items-center"
+                      className="group grid grid-cols-1 gap-4 px-6 py-5 transition-colors hover:bg-[#f7f5f0] sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.2fr_1.5fr_1fr_1.2fr_1fr_20px] lg:items-center"
                     >
                       <div>
-                        <p className="mb-1 text-[9px] uppercase tracking-wider text-[#A18E87] lg:hidden">
+                        <p className="mb-1 text-[9px] uppercase tracking-wider text-[#81766D] lg:hidden">
                           Commande
                         </p>
 
@@ -1392,29 +1389,29 @@ export default async function AdminDashboard() {
                       </div>
 
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5E7E6] font-[family-name:var(--font-display)] text-base italic text-[#9C5364]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEE5D9] font-[family-name:var(--font-display)] text-base text-[#7d4f2c]">
                           {(order.user.name || "C")
                             .charAt(0)
                             .toUpperCase()}
                         </span>
 
                         <div className="min-w-0">
-                          <p className="mb-1 text-[9px] uppercase tracking-wider text-[#A18E87] lg:hidden">
+                          <p className="mb-1 text-[9px] uppercase tracking-wider text-[#81766D] lg:hidden">
                             Client
                           </p>
 
-                          <p className="truncate text-[12px] font-semibold text-[#49343A]">
+                          <p className="truncate text-[12px] font-semibold text-[#14241f]">
                             {order.user.name || "Client"}
                           </p>
                         </div>
                       </div>
 
                       <div>
-                        <p className="mb-1 text-[9px] uppercase tracking-wider text-[#A18E87] lg:hidden">
+                        <p className="mb-1 text-[9px] uppercase tracking-wider text-[#81766D] lg:hidden">
                           Date
                         </p>
 
-                        <span className="text-[11px] text-[#907D78]">
+                        <span className="text-[11px] text-[#5f615b]">
                           {new Date(
                             order.createdAt
                           ).toLocaleDateString("fr-FR", {
@@ -1427,7 +1424,7 @@ export default async function AdminDashboard() {
                       </div>
 
                       <div>
-                        <p className="mb-1 text-[9px] uppercase tracking-wider text-[#A18E87] lg:hidden">
+                        <p className="mb-1 text-[9px] uppercase tracking-wider text-[#81766D] lg:hidden">
                           Statut
                         </p>
 
@@ -1441,16 +1438,16 @@ export default async function AdminDashboard() {
                       </div>
 
                       <div>
-                        <p className="mb-1 text-[9px] uppercase tracking-wider text-[#A18E87] lg:hidden">
+                        <p className="mb-1 text-[9px] uppercase tracking-wider text-[#81766D] lg:hidden">
                           Total
                         </p>
 
-                        <span className="text-[12px] font-semibold text-[#49343A]">
+                        <span className="text-[12px] font-semibold text-[#14241f]">
                           {money(Number(order.total))}
                         </span>
                       </div>
 
-                      <span className="hidden text-[#C4A4A0] transition-transform group-hover:translate-x-1 lg:block">
+                      <span className="hidden text-[#c4a46a] transition-transform group-hover:translate-x-1 lg:block">
                         →
                       </span>
                     </Link>
@@ -1459,7 +1456,7 @@ export default async function AdminDashboard() {
               </>
             )}
 
-            <div className="border-t border-[#F0E8E3] bg-[#FCF9F7] px-6 py-4 text-center">
+            <div className="border-t border-[#e3dbcd] bg-[#f7f5f0] px-6 py-4 text-center">
               <Link
                 href="/admin/commandes"
                 className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] text-[#8D475A] hover:text-[#B48B59]"
@@ -1509,7 +1506,7 @@ export default async function AdminDashboard() {
         </section>
 
         {/* SIGNATURE */}
-        <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-r from-[#4A2633] via-[#71394A] to-[#A46C70] px-8 py-11 text-white sm:px-12">
+        <section className="relative overflow-hidden rounded-[22px] border border-[#c4a46a]/35 bg-gradient-to-r from-[#14241f] via-[#14241f] to-[#7d4f2c] px-6 py-6 text-white sm:px-8">
           <div className="absolute -right-24 -top-28 h-[380px] w-[380px] rounded-full border border-[#F1D3B9]/20" />
 
           <div className="absolute -right-12 -top-16 h-[290px] w-[290px] rounded-full border border-[#F1D3B9]/20" />
@@ -1520,7 +1517,7 @@ export default async function AdminDashboard() {
                 Maison Homme
               </span>
 
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl italic leading-tight sm:text-4xl">
+              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl leading-tight sm:text-3xl">
                 Votre boutique.
                 <br />
                 Votre univers.
@@ -1528,18 +1525,18 @@ export default async function AdminDashboard() {
                 Votre réussite.
               </h2>
 
-              <div className="mt-6 h-px w-16 bg-[#E6C19F]" />
+              <div className="mt-4 h-px w-16 bg-[#c4a46a]" />
             </div>
 
             <div className="max-w-xs">
-              <p className="font-[family-name:var(--font-display)] text-2xl italic leading-9 text-[#F3DCC9]">
+              <p className="font-[family-name:var(--font-display)] text-2xl leading-9 text-[#F3DCC9]">
                 L'élégance dans chaque détail.
               </p>
 
               <Link
                 href="/"
                 aria-label="Visiter la boutique"
-                className="mt-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E9C7A8] text-[#F3DCC9] transition hover:bg-white hover:text-[#71394A]"
+                className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E9C7A8] text-[#F3DCC9] transition hover:bg-white hover:text-[#71394A]"
               >
                 <Icon name="external" size={18} />
               </Link>
@@ -1548,18 +1545,18 @@ export default async function AdminDashboard() {
         </section>
 
         {/* FOOTER */}
-        <footer className="flex flex-col justify-between gap-4 border-t border-[#EAE1DC] pb-4 pt-7 sm:flex-row sm:items-center">
+        <footer className="flex flex-col justify-between gap-3 border-t border-[#e3dbcd] pb-3 pt-5 sm:flex-row sm:items-center">
           <div>
-            <p className="font-[family-name:var(--font-display)] text-2xl italic text-[#854457]">
+            <p className="font-[family-name:var(--font-display)] text-2xl text-[#14241f]">
               Maison Homme
             </p>
 
-            <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#A5938B]">
+            <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#81766D]">
               L'art de choisir avec élégance
             </p>
           </div>
 
-          <p className="text-[10px] text-[#A5938B]">
+          <p className="text-[10px] text-[#81766D]">
             Espace administration · Gestion de la boutique
           </p>
         </footer>

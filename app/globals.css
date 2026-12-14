@@ -10,6 +10,7 @@
   --font-titre: var(--font-display), Georgia, serif;
 }
 
+
 html { scroll-behavior: smooth; }
 
 body {

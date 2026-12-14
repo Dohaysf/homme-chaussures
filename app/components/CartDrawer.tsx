@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCartStore } from "@/app/store/cartStore";
+import { formatPrice } from "@/lib/currency";
+
 
 const DISPLAY = "font-[family-name:var(--font-display)]";
-const euro = (value: number) => `${value.toFixed(2).replace(".", ",")}\u00a0€`;
+const euro = formatPrice;
 
 export default function CartDrawer() {
   const pathname = usePathname();
@@ -60,7 +62,7 @@ export default function CartDrawer() {
       <div
         aria-hidden="true"
         onClick={closeCart}
-        className={`fixed inset-0 z-[89] bg-[#2A1B20]/45 backdrop-blur-[2px] transition-opacity duration-500 ${
+        className={`fixed inset-0 z-[89] bg-[#14241f]/45 backdrop-blur-[2px] transition-opacity duration-500 ${
           isOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -71,17 +73,17 @@ export default function CartDrawer() {
         aria-label="Votre panier"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`fixed right-0 top-0 z-[90] flex h-dvh w-full max-w-md flex-col border-l border-[#B8975A]/60 bg-[#FCF8F0] text-[#2A1B20] shadow-[-24px_0_60px_-20px_rgba(42,27,32,0.35)] transition-transform duration-500 ease-[cubic-bezier(.22,.8,.3,1)] ${
+        className={`fixed right-0 top-0 z-[90] flex h-dvh w-full max-w-md flex-col border-l border-[#c4a46a]/60 bg-[#f7f5f0] text-[#14241f] shadow-[-24px_0_60px_-20px_rgba(42,27,32,0.35)] transition-transform duration-500 ease-[cubic-bezier(.22,.8,.3,1)] ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* En-tête */}
-        <div className="flex items-center justify-between border-b border-[#E3D3B4] px-7 py-6">
+        <div className="flex items-center justify-between border-b border-[#e3dbcd] px-7 py-6">
           <div>
-            <h2 className={`${DISPLAY} text-3xl italic leading-none`}>
+            <h2 className={`${DISPLAY} text-3xl leading-none`}>
               Votre panier
             </h2>
-            <p className="mt-1.5 text-sm text-[#6B5A5C]">
+            <p className="mt-1.5 text-sm text-[#5f615b]">
               {count === 0
                 ? "Aucun article"
                 : `${count} article${count > 1 ? "s" : ""}`}
@@ -93,7 +95,7 @@ export default function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label="Fermer le panier"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C39A] text-[#5A1E2E] transition hover:border-[#5A1E2E]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e3dbcd] text-[#14241f] transition hover:border-[#14241f]"
           >
             <svg
               viewBox="0 0 24 24"
@@ -116,33 +118,33 @@ export default function CartDrawer() {
               <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
                 <path
                   d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z"
-                  fill="#B8975A"
+                  fill="#c4a46a"
                 />
               </svg>
-              <p className={`${DISPLAY} mt-5 text-2xl italic`}>
+              <p className={`${DISPLAY} mt-5 text-2xl`}>
                 Votre panier est vide
               </p>
-              <p className="mt-2 max-w-[16rem] text-sm text-[#6B5A5C]">
-                Découvrez la collection et choisissez les pièces qui vous
+              <p className="mt-2 max-w-[16rem] text-sm text-[#5f615b]">
+                Découvrez la collection et choisissez les paires qui vous
                 ressemblent.
               </p>
               <Link
                 href="/#collection"
                 onClick={closeCart}
-                className="mt-7 bg-[#5A1E2E] px-8 py-3.5 text-[12px] uppercase tracking-[0.2em] text-[#F7F1E8] transition hover:bg-[#7A2D40]"
+                className="mt-7 bg-[#14241f] px-8 py-3.5 text-[12px] uppercase tracking-[0.2em] text-[#f7f5f0] transition hover:bg-[#7d4f2c]"
               >
                 Voir la collection
               </Link>
             </div>
           ) : (
-            <ul className="divide-y divide-[#E3D3B4]">
+            <ul className="divide-y divide-[#e3dbcd]">
               {list.map((item) => (
                 <li key={item.variantId} className="flex gap-4 py-6">
                   <Link
                     href={`/produits/${item.productSlug}`}
                     onClick={closeCart}
                     aria-label={item.productName}
-                    className="relative block h-28 w-20 shrink-0 overflow-hidden rounded-b-md rounded-t-full bg-[#EADFCB] ring-1 ring-[#E3D3B4]"
+                    className="relative block h-28 w-20 shrink-0 overflow-hidden rounded-sm bg-[#ece6da] ring-1 ring-[#e3dbcd]"
                   >
                     {item.image && (
                       <Image
@@ -161,12 +163,12 @@ export default function CartDrawer() {
                         <Link
                           href={`/produits/${item.productSlug}`}
                           onClick={closeCart}
-                          className={`${DISPLAY} block text-xl italic leading-tight transition hover:text-[#7A2D40]`}
+                          className={`${DISPLAY} block text-xl leading-tight transition hover:text-[#7d4f2c]`}
                         >
                           {item.productName}
                         </Link>
-                        <p className="mt-1 text-sm text-[#6B5A5C]">
-                          Taille {item.size}, {item.color}
+                        <p className="mt-1 text-sm text-[#5f615b]">
+                          Pointure {item.size}, {item.color}
                         </p>
                       </div>
 
@@ -174,14 +176,14 @@ export default function CartDrawer() {
                         type="button"
                         onClick={() => removeItem(item.variantId)}
                         aria-label={`Retirer ${item.productName} du panier`}
-                        className="shrink-0 text-xs text-[#8A7A7C] underline underline-offset-4 transition hover:text-[#7A2D40]"
+                        className="shrink-0 text-xs text-[#5f615b] underline underline-offset-4 transition hover:text-[#7d4f2c]"
                       >
                         Retirer
                       </button>
                     </div>
 
                     <div className="mt-auto flex items-end justify-between pt-4">
-                      <div className="inline-flex items-center border border-[#D8C39A]">
+                      <div className="inline-flex items-center border border-[#e3dbcd]">
                         <button
                           type="button"
                           onClick={() =>
@@ -189,7 +191,7 @@ export default function CartDrawer() {
                           }
                           disabled={item.quantity <= 1}
                           aria-label={`Diminuer la quantité de ${item.productName}`}
-                          className="flex h-9 w-9 items-center justify-center text-lg text-[#5A1E2E] transition hover:bg-[#F1E7D6] disabled:cursor-not-allowed disabled:opacity-30"
+                          className="flex h-9 w-9 items-center justify-center text-lg text-[#14241f] transition hover:bg-[#ece6da] disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           −
                         </button>
@@ -203,13 +205,13 @@ export default function CartDrawer() {
                           }
                           disabled={item.quantity >= item.stock}
                           aria-label={`Augmenter la quantité de ${item.productName}`}
-                          className="flex h-9 w-9 items-center justify-center text-lg text-[#5A1E2E] transition hover:bg-[#F1E7D6] disabled:cursor-not-allowed disabled:opacity-30"
+                          className="flex h-9 w-9 items-center justify-center text-lg text-[#14241f] transition hover:bg-[#ece6da] disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           +
                         </button>
                       </div>
 
-                      <p className="font-medium text-[#7A2D40]">
+                      <p className="font-medium text-[#7d4f2c]">
                         {euro(item.price * item.quantity)}
                       </p>
                     </div>
@@ -222,14 +224,14 @@ export default function CartDrawer() {
 
         {/* Pied */}
         {list.length > 0 && (
-          <div className="border-t border-[#E3D3B4] bg-[#F7F1E8] px-7 py-6">
+          <div className="border-t border-[#e3dbcd] bg-[#f7f5f0] px-7 py-6">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm text-[#6B5A5C]">Sous-total</span>
-              <span className={`${DISPLAY} text-3xl text-[#5A1E2E]`}>
+              <span className="text-sm text-[#5f615b]">Sous-total</span>
+              <span className={`${DISPLAY} text-3xl text-[#14241f]`}>
                 {euro(total)}
               </span>
             </div>
-            <p className="mt-1 text-xs text-[#8A7A7C]">
+            <p className="mt-1 text-xs text-[#5f615b]">
               L&apos;adresse de livraison et le paiement se font à l&apos;étape
               suivante.
             </p>
@@ -237,14 +239,14 @@ export default function CartDrawer() {
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="mt-5 block bg-[#5A1E2E] py-4 text-center text-[12px] uppercase tracking-[0.2em] text-[#F7F1E8] outline outline-1 -outline-offset-4 outline-[#B8975A]/60 transition hover:bg-[#7A2D40]"
+              className="mt-5 block bg-[#14241f] py-4 text-center text-[12px] uppercase tracking-[0.2em] text-[#f7f5f0] outline outline-1 -outline-offset-4 outline-[#c4a46a]/60 transition hover:bg-[#7d4f2c]"
             >
               Passer la commande
             </Link>
             <Link
               href="/panier"
               onClick={closeCart}
-              className="mt-3 block text-center text-sm text-[#5A1E2E] underline decoration-[#B8975A] underline-offset-4"
+              className="mt-3 block text-center text-sm text-[#14241f] underline decoration-[#c4a46a] underline-offset-4"
             >
               Voir le panier détaillé
             </Link>

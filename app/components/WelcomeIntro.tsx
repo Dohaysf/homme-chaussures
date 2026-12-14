@@ -8,7 +8,7 @@ html[data-intro="opening"] .rv-intro { display: block; }
 @keyframes rv-intro-exit { to { visibility: hidden; } }
 
 /* Les deux rideaux */
-.rv-intro-panel { position: absolute; top: 0; bottom: 0; width: 50.3%; background: #3E1521; }
+.rv-intro-panel { position: absolute; top: 0; bottom: 0; width: 50.3%; background: #14241f; }
 .rv-intro-left { left: 0; border-right: 1px solid rgba(184,151,90,.45); animation: rv-panel-left .85s cubic-bezier(.76,0,.24,1) 1.9s forwards; }
 .rv-intro-right { right: 0; border-left: 1px solid rgba(184,151,90,.45); animation: rv-panel-right .85s cubic-bezier(.76,0,.24,1) 1.9s forwards; }
 @keyframes rv-panel-left { to { transform: translateX(-100%); } }
@@ -78,24 +78,24 @@ export default function WelcomeIntro() {
                 className="rv-intro-arch"
                 pathLength={1}
                 d="M12 272 L12 100 A88 88 0 0 1 188 100 L188 272 Z"
-                stroke="#B8975A"
+                stroke="#c4a46a"
                 strokeWidth="1.2"
               />
               <path
                 className="rv-intro-arch rv-intro-arch-2"
                 pathLength={1}
                 d="M26 272 L26 102 A74 74 0 0 1 174 102 L174 272 Z"
-                stroke="#B8975A"
+                stroke="#c4a46a"
                 strokeOpacity="0.5"
                 strokeWidth="0.8"
               />
             </svg>
 
             <div className="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2">
-              <span className="rv-intro-ring absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#B8975A]" />
+              <span className="rv-intro-ring absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#c4a46a]" />
               <div className="rv-intro-seal">
                 <svg viewBox="0 0 100 100" className="h-24 w-24">
-                  <path d={SEAL_PATH} fill="#5A1E2E" />
+                  <path d={SEAL_PATH} fill="#14241f" />
                   <path
                     d={SEAL_PATH}
                     fill="none"
@@ -140,7 +140,7 @@ export default function WelcomeIntro() {
 
           <p
             aria-hidden="true"
-            className="rv-intro-brand mt-9 font-[family-name:var(--font-display)] text-[2.1rem] italic leading-none text-[#F1E7D6]"
+            className="rv-intro-brand mt-9 font-[family-name:var(--font-display)] text-[2.1rem] leading-none text-[#ece6da]"
           >
             Maison Homme
           </p>

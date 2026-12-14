@@ -1,0 +1,1 @@
+export const POINTURES = ["39", "40", "41", "42", "43", "44", "45", "46"] as const;

@@ -33,12 +33,12 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FBF5F0] px-6">
-      <div className="w-full max-w-sm rounded-3xl bg-white p-8 shadow-[0_4px_24px_rgba(196,135,126,0.12)]">
-        <p className="text-center font-serif text-2xl italic text-[#C4877E]">
+    <div className="flex min-h-screen items-center justify-center bg-[#f7f5f0] px-6">
+      <div className="w-full max-w-sm rounded-sm bg-white p-8 shadow-[0_4px_24px_rgba(196,135,126,0.12)]">
+        <p className="text-center font-serif text-2xl text-[#7d4f2c]">
           Admin
         </p>
-        <p className="mt-1 text-center text-xs uppercase tracking-widest text-[#B0A29B]">
+        <p className="mt-1 text-center text-xs uppercase tracking-widest text-[#5f615b]">
           Connexion
         </p>
 
@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-full border border-[#E8D5CE] bg-[#FBF5F0] px-5 py-3 text-sm outline-none focus:border-[#E8B4B0]"
+            className="rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-5 py-3 text-sm outline-none focus:border-[#14241f]"
           />
           <input
             type="password"
@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
             placeholder="Mot de passe"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="rounded-full border border-[#E8D5CE] bg-[#FBF5F0] px-5 py-3 text-sm outline-none focus:border-[#E8B4B0]"
+            className="rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-5 py-3 text-sm outline-none focus:border-[#14241f]"
           />
 
           {error && (
@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 rounded-full bg-[#E8B4B0] py-3 text-sm uppercase tracking-widest text-white transition hover:bg-[#C4877E] disabled:opacity-50"
+            className="mt-2 rounded-full bg-[#14241f] py-3 text-sm uppercase tracking-widest text-white transition hover:bg-[#7d4f2c] disabled:opacity-50"
           >
             {loading ? "Connexion..." : "Se connecter"}
           </button>

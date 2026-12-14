@@ -55,7 +55,7 @@ export default function OrderStatusSelect({
           setStatus(e.target.value as OrderStatusValue);
           setMessage("");
         }}
-        className="w-full rounded-full border border-[#E8D5CE] bg-[#FBF5F0] px-4 py-2.5 text-sm outline-none focus:border-[#E8B4B0]"
+        className="w-full rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-2.5 text-sm outline-none focus:border-[#14241f]"
       >
         {ORDER_STATUSES.map((s) => (
           <option key={s} value={s}>
@@ -67,7 +67,7 @@ export default function OrderStatusSelect({
       <button
         onClick={handleSave}
         disabled={!dirty || saving}
-        className="mt-3 w-full rounded-full bg-[#E8B4B0] py-2.5 text-xs uppercase tracking-widest text-white transition hover:bg-[#C4877E] disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-3 w-full rounded-full bg-[#14241f] py-2.5 text-xs uppercase tracking-widest text-white transition hover:bg-[#7d4f2c] disabled:cursor-not-allowed disabled:opacity-40"
       >
         {saving ? "Enregistrement..." : "Mettre à jour"}
       </button>

@@ -4,7 +4,7 @@ import { Playfair_Display, Inter } from "next/font/google";
 import CartDrawer from "@/app/components/CartDrawer";
 import { site } from "@/lib/config";
 import "./globals.css";
-
+import "./animations.css";
 const display = Playfair_Display({ subsets: ["latin"], variable: "--font-display" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-body" });
 

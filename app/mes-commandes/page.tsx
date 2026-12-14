@@ -4,6 +4,10 @@ import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { getClientSession } from "@/lib/clientSession";
 import { STATUS_LABELS, STATUS_STYLES } from "@/lib/orderStatus";
+import { formatPrice } from "@/lib/currency";
+import { site } from "@/lib/config";
+
+const TITRE = "font-[family-name:var(--font-titre)]";
 
 export default async function MyOrdersPage() {
   const session = await getClientSession();
@@ -24,60 +28,51 @@ export default async function MyOrdersPage() {
   );
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#F6D5D0] via-[#FBE6DF] to-[#FFF8F3] px-6 py-12 text-[#3A2A2E] sm:px-12">
-      <div className="mx-auto max-w-3xl">
-        <Link
-          href="/"
-          className="text-xs uppercase tracking-[0.3em] text-[#A08A8E] hover:text-[#C9566F]"
-        >
-          ← Retour à la boutique
-        </Link>
+    <main className="min-h-screen">
+      <header className="bg-noir px-6 py-6 text-fond">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
+          <Link href="/" className={`${TITRE} text-3xl`}>{site.nom}</Link>
+          <Link href="/" className="text-sm text-sable hover:underline">
+            ← Retour à la boutique
+          </Link>
+        </div>
+      </header>
 
-        <h1 className="mb-8 mt-6 font-serif text-4xl italic text-[#5E2536]">
-          Mes commandes
-        </h1>
+      <div className="mx-auto max-w-4xl px-6 py-16">
+        <h1 className={`${TITRE} text-5xl`}>Mes commandes</h1>
 
         {orders.length === 0 ? (
-          <p className="text-[#7A5A60]">
-            Tu n&apos;as pas encore passé de commande.{" "}
-            <Link href="/" className="text-[#C9566F] underline">
-              Découvre la collection
+          <div className="mt-10 border-y border-sable py-16 text-center">
+            <p className="text-gris">Vous n’avez pas encore passé de commande.</p>
+            <Link href="/#collection" className="mt-8 inline-block bg-noir px-9 py-4 text-fond hover:bg-cuir">
+              Découvrir la collection
             </Link>
-          </p>
+          </div>
         ) : (
-          <div className="space-y-4">
+          <div className="mt-10 divide-y divide-sable border-y border-sable">
             {orders.map((order) => (
-              <Link
-                key={order.id}
-                href={`/commande/${order.id}`}
-                className="block rounded-2xl bg-white p-5 shadow-[0_3px_14px_rgba(201,86,111,0.08)] transition hover:shadow-[0_8px_24px_rgba(201,86,111,0.18)]"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-xs text-[#A08A8E]">
-                      #{order.id.slice(-8).toUpperCase()} ·{" "}
-                      {order.createdAt.toLocaleDateString("fr-FR", {
-                        day: "2-digit",
-                        month: "long",
-                        year: "numeric",
-                      })}
-                    </p>
-                    <p className="mt-1 text-sm">
-                      {order.items
-                        .map((i) => `${i.variant.product.name} × ${i.quantity}`)
-                        .join(", ")}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs ${STATUS_STYLES[order.status]}`}
-                    >
-                      {STATUS_LABELS[order.status]}
-                    </span>
-                    <span className="font-serif text-lg text-[#B8445E]">
-                      {Number(order.total).toFixed(2)} €
-                    </span>
-                  </div>
+              <Link key={order.id} href={`/commande/${order.id}`}
+                className="flex flex-wrap items-center justify-between gap-4 py-7 transition hover:bg-white hover:px-4">
+                <div>
+                  <p className={`${TITRE} text-xl`}>
+                    {order.items
+                      .map((i) => `${i.variant.product.name} × ${i.quantity}`)
+                      .join(", ")}
+                  </p>
+                  <p className="mt-1 text-sm text-gris">
+                    Commande {order.id.slice(-8).toUpperCase()} du{" "}
+                    {order.createdAt.toLocaleDateString("fr-FR", {
+                      day: "2-digit",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </p>
+                </div>
+                <div className="flex items-center gap-5">
+                  <span className={`rounded-sm px-3 py-1 text-xs ${STATUS_STYLES[order.status]}`}>
+                    {STATUS_LABELS[order.status]}
+                  </span>
+                  <span className="text-lg">{formatPrice(order.total)}</span>
                 </div>
               </Link>
             ))}

@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-
-const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+import { POINTURES } from "@/lib/sizes";
 
 export type VariantInput = {
   id?: string;
@@ -38,9 +37,12 @@ function slugify(text: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+const newVariant = (): VariantInput => ({ size: "42", color: "", stock: 0, sku: "" });
+
 const inputClass =
-  "w-full rounded-full border border-[#E8D5CE] bg-[#FBF5F0] px-4 py-2.5 text-sm outline-none focus:border-[#E8B4B0]";
-const labelClass = "mb-1.5 block text-xs uppercase tracking-widest text-[#B0A29B]";
+  "w-full rounded-lg border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-2.5 text-sm outline-none focus:border-[#14241f]";
+const labelClass = "mb-1.5 block text-sm text-[#5f615b]";
+const cardClass = "rounded-sm bg-white p-6 shadow-sm";
 
 export default function ProductForm({ categories, initial }: Props) {
   const router = useRouter();
@@ -55,220 +57,222 @@ export default function ProductForm({ categories, initial }: Props) {
     initial?.categoryId ?? categories[0]?.id ?? ""
   );
   const [imageUrl, setImageUrl] = useState(initial?.imageUrl ?? "");
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState(initial?.imageUrl ?? "");
   const [variants, setVariants] = useState<VariantInput[]>(
-    initial?.variants ?? [{ size: "M", color: "", stock: 0, sku: "" }]
+    initial?.variants ?? [newVariant()]
   );
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const url = URL.createObjectURL(selectedImage);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [selectedImage]);
 
   const handleNameChange = (value: string) => {
     setName(value);
     if (!slugTouched) setSlug(slugify(value));
   };
 
-  const updateVariant = (index: number, patch: Partial<VariantInput>) => {
-    setVariants((prev) =>
-      prev.map((v, i) => (i === index ? { ...v, ...patch } : v))
-    );
+  const updateVariant = (index: number, patch: Partial<VariantInput>) =>
+    setVariants((prev) => prev.map((v, i) => (i === index ? { ...v, ...patch } : v)));
+
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Format non autorisé. Utilise JPG, PNG ou WEBP.");
+      e.target.value = "";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("L'image ne doit pas dépasser 5 Mo.");
+      e.target.value = "";
+      return;
+    }
+    setError("");
+    setSelectedImage(file);
   };
 
-  const addVariant = () =>
-    setVariants((prev) => [...prev, { size: "M", color: "", stock: 0, sku: "" }]);
-
-  const removeVariant = (index: number) =>
-    setVariants((prev) => prev.filter((_, i) => i !== index));
+  const handleRemoveImage = () => {
+    setSelectedImage(null);
+    setPreviewUrl("");
+    setImageUrl("");
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
     setSaving(true);
 
-    const payload = {
-      name,
-      slug,
-      description,
-      price: Number(price),
-      categoryId,
-      imageUrl,
-      variants,
-    };
+    try {
+      let uploadedImageUrl = imageUrl.trim();
 
-    const res = await fetch(
-      isEdit ? `/api/admin/products/${initial!.id}` : "/api/admin/products",
-      {
-        method: isEdit ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+      // Envoi de la photo vers Cloudinary
+      if (selectedImage) {
+        const formData = new FormData();
+        formData.append("image", selectedImage);
+
+        const uploadRes = await fetch("/api/admin/upload", {
+          method: "POST",
+          body: formData,
+        });
+        const uploadData = await uploadRes.json();
+        if (!uploadRes.ok) {
+          throw new Error(uploadData.error || "Erreur lors de l'upload de l'image");
+        }
+        uploadedImageUrl = uploadData.imageUrl;
       }
-    );
 
-    setSaving(false);
+      const res = await fetch(
+        isEdit ? `/api/admin/products/${initial!.id}` : "/api/admin/products",
+        {
+          method: isEdit ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            slug,
+            description,
+            price: Number(price),
+            categoryId,
+            imageUrl: uploadedImageUrl,
+            variants,
+          }),
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Une erreur est survenue");
 
-    if (res.ok) {
       router.push("/admin/produits");
       router.refresh();
-    } else {
-      const data = await res.json();
-      setError(data.error || "Une erreur est survenue");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Une erreur est survenue");
+    } finally {
+      setSaving(false);
     }
   };
 
   const handleDelete = async () => {
     if (!confirm("Supprimer définitivement ce produit ?")) return;
     setSaving(true);
-    const res = await fetch(`/api/admin/products/${initial!.id}`, {
-      method: "DELETE",
-    });
-    setSaving(false);
+    setError("");
 
-    if (res.ok) {
+    try {
+      const res = await fetch(`/api/admin/products/${initial!.id}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Suppression impossible");
+
       router.push("/admin/produits");
       router.refresh();
-    } else {
-      const data = await res.json();
-      setError(data.error || "Suppression impossible");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Suppression impossible");
+    } finally {
+      setSaving(false);
     }
   };
 
   return (
     <form onSubmit={handleSubmit} className="max-w-3xl space-y-8">
-      <div className="space-y-5 rounded-2xl bg-white p-6 shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
-        <div>
-          <label className={labelClass}>Nom du produit</label>
-          <input
-            required
-            value={name}
-            onChange={(e) => handleNameChange(e.target.value)}
-            className={inputClass}
-            placeholder="Robe en Lin Beige"
-          />
-        </div>
+      <div className={`space-y-5 ${cardClass}`}>
+        <label className="block">
+          <span className={labelClass}>Nom du produit</span>
+          <input required value={name} className={inputClass}
+            placeholder="Mocassin en cuir"
+            onChange={(e) => handleNameChange(e.target.value)} />
+        </label>
 
-        <div>
-          <label className={labelClass}>Slug (URL)</label>
-          <input
-            required
-            value={slug}
+        <label className="block">
+          <span className={labelClass}>Slug (URL)</span>
+          <input required value={slug} className={inputClass}
+            placeholder="mocassin-en-cuir"
             onChange={(e) => {
               setSlugTouched(true);
               setSlug(e.target.value);
-            }}
-            className={inputClass}
-            placeholder="robe-en-lin-beige"
-          />
-        </div>
+            }} />
+        </label>
 
-        <div>
-          <label className={labelClass}>Description</label>
-          <textarea
-            required
-            rows={4}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="w-full rounded-2xl border border-[#E8D5CE] bg-[#FBF5F0] px-4 py-3 text-sm outline-none focus:border-[#E8B4B0]"
-          />
-        </div>
+        <label className="block">
+          <span className={labelClass}>Description</span>
+          <textarea required rows={4} value={description} className={inputClass}
+            onChange={(e) => setDescription(e.target.value)} />
+        </label>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div>
-            <label className={labelClass}>Prix (€)</label>
-            <input
-              required
-              type="number"
-              step="0.01"
-              min="0"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label className={labelClass}>Catégorie</label>
-            <select
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              className={inputClass}
-            >
+          <label className="block">
+            <span className={labelClass}>Prix (MAD)</span>
+            <input required type="number" step="0.01" min="0" value={price}
+              className={inputClass} onChange={(e) => setPrice(e.target.value)} />
+          </label>
+
+          <label className="block">
+            <span className={labelClass}>Catégorie</span>
+            <select value={categoryId} className={inputClass}
+              onChange={(e) => setCategoryId(e.target.value)}>
               {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
+                <option key={c.id} value={c.id}>{c.name}</option>
               ))}
             </select>
-          </div>
+          </label>
         </div>
 
-        <div>
-          <label className={labelClass}>Image (chemin dans /public)</label>
-          <input
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
-            className={inputClass}
-            placeholder="/products/robe-lin-beige.jpg"
-          />
-        </div>
+        <label className="block cursor-pointer rounded-sm border-2 border-dashed border-[#c4a46a] p-6 text-center">
+          <span className="text-sm font-medium">Choisir une photo depuis mon ordinateur</span>
+          <span className="mt-1 block text-xs text-[#5f615b]">JPG, PNG ou WEBP, 5 Mo maximum</span>
+          <input type="file" accept="image/jpeg,image/png,image/webp"
+            className="hidden" onChange={handleImageChange} />
+        </label>
+
+        {previewUrl && (
+          <div className="flex items-start gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={previewUrl} alt="Aperçu du produit"
+              className="h-48 w-36 rounded-xl object-cover" />
+            <button type="button" onClick={handleRemoveImage}
+              className="text-sm text-red-600 hover:underline">
+              Supprimer la photo
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* VARIANTES */}
-      <div className="rounded-2xl bg-white p-6 shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
+      <div className={cardClass}>
         <div className="mb-4 flex items-center justify-between">
-          <p className="font-serif text-lg italic">Variantes</p>
-          <button
-            type="button"
-            onClick={addVariant}
-            className="rounded-full border border-[#E8B4B0] px-4 py-1.5 text-xs uppercase tracking-widest text-[#C4877E] hover:bg-[#E8B4B0] hover:text-white"
-          >
+          <p className="text-lg">Pointures, couleurs et stock</p>
+          <button type="button"
+            onClick={() => setVariants((prev) => [...prev, newVariant()])}
+            className="rounded-lg border border-[#14241f] px-4 py-1.5 text-sm">
             + Ajouter
           </button>
         </div>
 
         <div className="space-y-3">
           {variants.map((v, i) => (
-            <div
-              key={v.id ?? i}
-              className="grid grid-cols-2 gap-2 sm:grid-cols-[80px_1fr_80px_1fr_auto]"
-            >
-              <select
-                value={v.size}
-                onChange={(e) => updateVariant(i, { size: e.target.value })}
-                className={inputClass}
-              >
-                {SIZES.map((s) => (
+            <div key={v.id ?? i}
+              className="grid grid-cols-2 gap-2 sm:grid-cols-[90px_1fr_90px_1fr_auto]">
+              <select aria-label="Pointure" value={v.size} className={inputClass}
+                onChange={(e) => updateVariant(i, { size: e.target.value })}>
+                {POINTURES.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>
-              <input
-                required
-                placeholder="Couleur"
-                value={v.color}
-                onChange={(e) => updateVariant(i, { color: e.target.value })}
-                className={inputClass}
-              />
-              <input
-                required
-                type="number"
-                min="0"
-                placeholder="Stock"
-                value={v.stock}
-                onChange={(e) =>
-                  updateVariant(i, { stock: Number(e.target.value) })
-                }
-                className={inputClass}
-              />
-              <input
-                required
-                placeholder="SKU"
-                value={v.sku}
-                onChange={(e) => updateVariant(i, { sku: e.target.value })}
-                className={inputClass}
-              />
-              <button
-                type="button"
-                onClick={() => removeVariant(i)}
+              <input required aria-label="Couleur" placeholder="Couleur (ex. Cognac)"
+                value={v.color} className={inputClass}
+                onChange={(e) => updateVariant(i, { color: e.target.value })} />
+              <input required aria-label="Stock" type="number" min="0" placeholder="Stock"
+                value={v.stock} className={inputClass}
+                onChange={(e) => updateVariant(i, { stock: Number(e.target.value) })} />
+              <input required aria-label="SKU" placeholder="SKU"
+                value={v.sku} className={inputClass}
+                onChange={(e) => updateVariant(i, { sku: e.target.value })} />
+              <button type="button" aria-label="Retirer la variante"
                 disabled={variants.length === 1}
-                className="rounded-full px-3 text-[#B0A29B] hover:text-[#C4877E] disabled:opacity-30"
-                aria-label="Retirer la variante"
-              >
+                onClick={() => setVariants((prev) => prev.filter((_, n) => n !== i))}
+                className="px-3 disabled:opacity-30">
                 ✕
               </button>
             </div>
@@ -276,24 +280,16 @@ export default function ProductForm({ categories, initial }: Props) {
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-600">{error}</p>}
 
       <div className="flex items-center gap-3">
-        <button
-          type="submit"
-          disabled={saving}
-          className="rounded-full bg-[#E8B4B0] px-8 py-3 text-sm uppercase tracking-widest text-white transition hover:bg-[#C4877E] disabled:opacity-50"
-        >
+        <button type="submit" disabled={saving}
+          className="rounded-lg bg-[#14241f] px-8 py-3 text-white disabled:opacity-50">
           {saving ? "Enregistrement..." : isEdit ? "Enregistrer" : "Créer le produit"}
         </button>
-
         {isEdit && (
-          <button
-            type="button"
-            onClick={handleDelete}
-            disabled={saving}
-            className="rounded-full border border-[#E8D5CE] px-6 py-3 text-sm uppercase tracking-widest text-[#7A6B65] hover:border-red-300 hover:text-red-500 disabled:opacity-50"
-          >
+          <button type="button" onClick={handleDelete} disabled={saving}
+            className="rounded-lg border border-[#e3dbcd] px-6 py-3 hover:text-red-600 disabled:opacity-50">
             Supprimer
           </button>
         )}

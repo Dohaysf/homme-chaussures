@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
+import { formatPrice } from "@/lib/currency";
 import {
   ORDER_STATUSES,
   STATUS_LABELS,
@@ -27,15 +28,15 @@ export default async function AdminOrdersPage({
   );
 
   const tabClass = (active: boolean) =>
-    `rounded-full border px-4 py-1.5 text-xs uppercase tracking-widest transition ${
+    `rounded-sm border px-4 py-1.5 text-xs uppercase tracking-widest transition ${
       active
-        ? "border-[#E8B4B0] bg-[#E8B4B0] text-white"
-        : "border-[#E8D5CE] bg-white text-[#7A6B65] hover:border-[#E8B4B0]"
+        ? "border-[#14241f] bg-[#14241f] text-white"
+        : "border-[#e3dbcd] bg-white text-[#7A6B65] hover:border-[#14241f]"
     }`;
 
   return (
     <div>
-      <h1 className="mb-6 font-serif text-2xl italic">Commandes</h1>
+      <h1 className="mb-6 font-serif text-2xl">Commandes</h1>
 
       <div className="mb-6 flex flex-wrap gap-2">
         <Link href="/admin/commandes" className={tabClass(!filter)}>
@@ -53,14 +54,14 @@ export default async function AdminOrdersPage({
       </div>
 
       {orders.length === 0 ? (
-        <div className="rounded-2xl bg-white p-10 text-center text-sm text-[#B0A29B] shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
+        <div className="rounded-sm bg-white p-10 text-center text-sm text-[#5f615b] shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
           Aucune commande pour l&apos;instant.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl bg-white shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
+        <div className="overflow-x-auto rounded-sm bg-white shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E8D5CE] text-[#B0A29B]">
+              <tr className="border-b border-[#e3dbcd] text-[#5f615b]">
                 <th className="p-4">N°</th>
                 <th className="p-4">Date</th>
                 <th className="p-4">Client</th>
@@ -88,10 +89,10 @@ export default async function AdminOrdersPage({
                   </td>
                   <td className="p-4">
                     <p className="font-medium">{order.user.name}</p>
-                    <p className="text-xs text-[#B0A29B]">{order.user.email}</p>
+                    <p className="text-xs text-[#5f615b]">{order.user.email}</p>
                   </td>
                   <td className="p-4">{order._count.items}</td>
-                  <td className="p-4">{Number(order.total).toFixed(2)} €</td>
+                  <td className="p-4">{formatPrice(order.total)}</td>
                   <td className="p-4">
                     <span
                       className={`rounded-full px-3 py-1 text-xs ${STATUS_STYLES[order.status]}`}
@@ -102,7 +103,7 @@ export default async function AdminOrdersPage({
                   <td className="p-4">
                     <Link
                       href={`/admin/commandes/${order.id}`}
-                      className="text-[#7A6B65] hover:text-[#C4877E]"
+                      className="text-[#7A6B65] hover:text-[#7d4f2c]"
                     >
                       Voir
                     </Link>

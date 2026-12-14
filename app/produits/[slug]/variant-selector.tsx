@@ -18,32 +18,29 @@ type Props = {
   image: string | null;
 };
 
-export default function VariantSelector({
-  variants,
-  productName,
-  productSlug,
-  price,
-  image,
-}: Props) {
-  const sizes = [...new Set(variants.map((v) => v.size))];
-  const [selectedSize, setSelectedSize] = useState<string | null>(null);
+export default function VariantSelector({ variants, productName, productSlug, price, image }: Props) {
+  const colors = [...new Set(variants.map((v) => v.color))];
+  const [color, setColor] = useState(colors[0] ?? "");
+  const [size, setSize] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
   const addItem = useCartStore((state) => state.addItem);
 
-  const selectedVariant = variants.find((v) => v.size === selectedSize);
-  const outOfStock = selectedVariant ? selectedVariant.stock === 0 : false;
+  const ofColor = variants
+    .filter((v) => v.color === color)
+    .sort((a, b) => Number(a.size) - Number(b.size));
+  const selected = ofColor.find((v) => v.size === size);
 
-  const handleAddToCart = () => {
-    if (!selectedVariant) return;
+  const add = () => {
+    if (!selected) return;
     addItem({
-      variantId: selectedVariant.id,
+      variantId: selected.id,
       productName,
       productSlug,
-      size: selectedVariant.size,
-      color: selectedVariant.color,
+      size: selected.size,
+      color: selected.color,
       price,
       image,
-      stock: selectedVariant.stock,
+      stock: selected.stock,
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
@@ -51,37 +48,38 @@ export default function VariantSelector({
 
   return (
     <div>
-      <p className="mb-3 text-xs uppercase tracking-widest text-[#B0A29B]">
-        Taille
-      </p>
+      <p className="mb-3">Couleur : {color}</p>
       <div className="flex flex-wrap gap-2">
-        {sizes.map((size) => (
-          <button
-            key={size}
-            onClick={() => setSelectedSize(size)}
-            className={`h-11 w-14 rounded-full border text-sm uppercase transition ${
-              selectedSize === size
-                ? "border-[#E8B4B0] bg-[#E8B4B0] text-white"
-                : "border-[#E8D5CE] text-[#7A6B65] hover:border-[#C4877E]"
-            }`}
-          >
-            {size}
+        {colors.map((c) => (
+          <button key={c} type="button" aria-pressed={color === c}
+            onClick={() => {
+              setColor(c);
+              setSize(null);
+            }}
+            className={`border px-5 py-2.5 text-sm transition ${color === c ? "border-noir bg-noir text-fond" : "border-sable hover:border-noir"}`}>
+            {c}
           </button>
         ))}
       </div>
 
-      <button
-        onClick={handleAddToCart}
-        disabled={!selectedSize || outOfStock}
-        className="mt-8 w-full rounded-full bg-[#E8B4B0] py-3.5 text-sm uppercase tracking-widest text-white transition hover:bg-[#C4877E] disabled:cursor-not-allowed disabled:bg-[#E8D5CE] disabled:text-[#B0A29B]"
-      >
-        {!selectedSize
-          ? "Choisis une taille"
-          : outOfStock
-          ? "Rupture de stock"
-          : added
-          ? "Ajouté ✓"
-          : "Ajouter au panier"}
+      <p className="mb-3 mt-8">Pointure</p>
+      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+        {ofColor.map((v) => (
+          <button key={v.id} type="button" disabled={v.stock === 0} aria-pressed={size === v.size}
+            onClick={() => setSize(v.size)}
+            className={`h-12 border transition disabled:cursor-not-allowed disabled:line-through disabled:opacity-35 ${size === v.size ? "border-noir bg-noir text-fond" : "border-sable hover:border-noir"}`}>
+            {v.size}
+          </button>
+        ))}
+      </div>
+
+      {selected && selected.stock <= 3 && (
+        <p className="mt-3 text-sm text-cuir">Plus que {selected.stock} en stock</p>
+      )}
+
+      <button type="button" onClick={add} disabled={!selected}
+        className="mt-8 w-full bg-noir py-4 text-fond transition hover:bg-cuir disabled:cursor-not-allowed disabled:bg-sable disabled:text-gris">
+        {!selected ? "Choisissez une pointure" : added ? "Ajouté au panier ✓" : "Ajouter au panier"}
       </button>
     </div>
   );
