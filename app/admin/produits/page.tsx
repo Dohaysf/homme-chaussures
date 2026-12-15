@@ -1,4 +1,4 @@
-
+﻿
 import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import Link from "next/link";
@@ -42,11 +42,11 @@ export default async function AdminProductsPage() {
       {/* En-tête */}
       <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="mb-2 text-xs uppercase tracking-[0.2em] text-[#c4a46a]">
+          <p className="mb-2 text-xs uppercase tracking-[0.2em] text-[#d8bf8a]">
             Boutique · Administration
           </p>
 
-          <h1 className="font-serif text-3xl text-[#14241f] sm:text-4xl">
+          <h1 className="font-serif text-3xl text-[#0f1a2e] sm:text-4xl">
             Nos produits
           </h1>
 
@@ -57,7 +57,7 @@ export default async function AdminProductsPage() {
 
         <Link
           href="/admin/produits/nouveau"
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#14241f] px-5 py-3 text-sm text-white transition hover:bg-[#7d4f2c]"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f1a2e] px-5 py-3 text-sm text-white transition hover:bg-[#85652f]"
         >
           <span className="text-lg leading-none">+</span>
           Ajouter un produit
@@ -70,10 +70,10 @@ export default async function AdminProductsPage() {
           <p className="text-sm text-[#806F68]">
             Produits au catalogue
           </p>
-          <p className="mt-3 font-serif text-3xl text-[#14241f]">
+          <p className="mt-3 font-serif text-3xl text-[#0f1a2e]">
             {totalProducts.toString().padStart(2, "0")}
           </p>
-          <p className="mt-1 text-xs text-[#5f615b]">
+          <p className="mt-1 text-xs text-[#5b6270]">
             Références enregistrées
           </p>
         </div>
@@ -82,10 +82,10 @@ export default async function AdminProductsPage() {
           <p className="text-sm text-[#806F68]">
             Stock disponible
           </p>
-          <p className="mt-3 font-serif text-3xl text-[#14241f]">
+          <p className="mt-3 font-serif text-3xl text-[#0f1a2e]">
             {totalStock.toLocaleString("fr-FR")}
           </p>
-          <p className="mt-1 text-xs text-[#5f615b]">
+          <p className="mt-1 text-xs text-[#5b6270]">
             Unités toutes variantes confondues
           </p>
         </div>
@@ -97,7 +97,7 @@ export default async function AdminProductsPage() {
           <p className="mt-3 font-serif text-3xl text-[#B07836]">
             {lowStockProducts.toString().padStart(2, "0")}
           </p>
-          <p className="mt-1 text-xs text-[#5f615b]">
+          <p className="mt-1 text-xs text-[#5b6270]">
             Produits avec moins de 5 unités
           </p>
         </div>
@@ -107,7 +107,7 @@ export default async function AdminProductsPage() {
       <section className="overflow-hidden rounded-xl border border-[#E8DED2] bg-[#FCFAF6]">
         <div className="flex flex-col gap-2 border-b border-[#E8DED2] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <h2 className="font-serif text-2xl text-[#14241f]">
+            <h2 className="font-serif text-2xl text-[#0f1a2e]">
               Catalogue
             </h2>
             <p className="mt-1 text-xs text-[#94847B]">
@@ -115,18 +115,18 @@ export default async function AdminProductsPage() {
             </p>
           </div>
 
-          <span className="self-start rounded-full bg-[#ece6da] px-3 py-1.5 text-xs text-[#14241f]">
+          <span className="self-start rounded-full bg-[#ece6da] px-3 py-1.5 text-xs text-[#0f1a2e]">
             {totalProducts} produit{totalProducts !== 1 ? "s" : ""}
           </span>
         </div>
 
         {products.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#ece6da] text-xl text-[#14241f]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#ece6da] text-xl text-[#0f1a2e]">
               +
             </div>
 
-            <h3 className="mt-4 font-serif text-xl text-[#14241f]">
+            <h3 className="mt-4 font-serif text-xl text-[#0f1a2e]">
               Votre catalogue est encore vide
             </h3>
 
@@ -136,7 +136,7 @@ export default async function AdminProductsPage() {
 
             <Link
               href="/admin/produits/nouveau"
-              className="mt-5 inline-flex rounded-lg bg-[#14241f] px-5 py-3 text-sm text-white transition hover:bg-[#7d4f2c]"
+              className="mt-5 inline-flex rounded-lg bg-[#0f1a2e] px-5 py-3 text-sm text-white transition hover:bg-[#85652f]"
             >
               Créer un produit
             </Link>
@@ -145,7 +145,7 @@ export default async function AdminProductsPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E8DED2] bg-[#f7f5f0] text-[11px] uppercase tracking-wider text-[#806F68]">
+                <tr className="border-b border-[#E8DED2] bg-[#f6f5f2] text-[11px] uppercase tracking-wider text-[#806F68]">
                   <th className="px-6 py-4 font-medium">Produit</th>
                   <th className="px-6 py-4 font-medium">Catégorie</th>
                   <th className="px-6 py-4 font-medium">Prix</th>
@@ -168,13 +168,13 @@ export default async function AdminProductsPage() {
                   return (
                     <tr
                       key={product.id}
-                      className="border-b border-[#EEE7DE] transition-colors hover:bg-[#f7f5f0] last:border-0"
+                      className="border-b border-[#EEE7DE] transition-colors hover:bg-[#f6f5f2] last:border-0"
                     >
                       <td className="px-6 py-5">
-                        <p className="font-medium text-[#14241f]">
+                        <p className="font-medium text-[#0f1a2e]">
                           {product.name}
                         </p>
-                        <p className="mt-1 text-xs text-[#5f615b]">
+                        <p className="mt-1 text-xs text-[#5b6270]">
                           Réf. {product.id}
                         </p>
                       </td>
@@ -185,7 +185,7 @@ export default async function AdminProductsPage() {
                         </span>
                       </td>
 
-                      <td className="px-6 py-5 font-medium text-[#14241f]">
+                      <td className="px-6 py-5 font-medium text-[#0f1a2e]">
                         {formatPrice(product.price)}
                       </td>
 
@@ -219,7 +219,7 @@ export default async function AdminProductsPage() {
                       <td className="px-6 py-5 text-right">
                         <Link
                           href={`/admin/produits/${product.id}`}
-                          className="inline-flex items-center gap-2 rounded-lg border border-[#DCCFC0] px-4 py-2 text-xs font-medium text-[#14241f] transition hover:border-[#14241f] hover:bg-[#ece6da]"
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#DCCFC0] px-4 py-2 text-xs font-medium text-[#0f1a2e] transition hover:border-[#0f1a2e] hover:bg-[#ece6da]"
                         >
                           Modifier
                           <span aria-hidden="true">→</span>
@@ -234,7 +234,7 @@ export default async function AdminProductsPage() {
         )}
 
         <div className="border-t border-[#E8DED2] px-5 py-4 sm:px-6">
-          <p className="text-xs text-[#5f615b]">
+          <p className="text-xs text-[#5b6270]">
             Maison Homme · Gestion du catalogue
           </p>
         </div>
@@ -242,3 +242,6 @@ export default async function AdminProductsPage() {
     </div>
   );
 }
+
+
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useCartStore } from "@/app/store/cartStore";
@@ -84,3 +84,5 @@ export default function VariantSelector({ variants, productName, productSlug, pr
     </div>
   );
 }
+
+

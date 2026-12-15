@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -8,9 +8,9 @@ import { formatPrice } from "@/lib/currency";
 
 const DISPLAY = "font-[family-name:var(--font-display)]";
 const inputClass =
-  "w-full border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-3 text-[15px] outline-none transition focus:border-[#14241f]";
+  "w-full border border-[#e4e1da] bg-[#f6f5f2] px-4 py-3 text-[15px] outline-none transition focus:border-[#0f1a2e]";
 const labelClass =
-  "mb-1.5 block text-xs uppercase tracking-widest text-[#5f615b]";
+  "mb-1.5 block text-xs uppercase tracking-widest text-[#5b6270]";
 
 export default function CheckoutForm() {
   const router = useRouter();
@@ -31,7 +31,7 @@ export default function CheckoutForm() {
 
   if (done) {
     return (
-      <p className="py-20 text-center text-[#5f615b]">
+      <p className="py-20 text-center text-[#5b6270]">
         Commande enregistrée, redirection...
       </p>
     );
@@ -39,9 +39,9 @@ export default function CheckoutForm() {
 
   if (items.length === 0) {
     return (
-      <p className="py-10 text-[#5f615b]">
+      <p className="py-10 text-[#5b6270]">
         Votre panier est vide.{" "}
-        <Link href="/#collection" className="text-[#7d4f2c] underline">
+        <Link href="/#collection" className="text-[#85652f] underline">
           Découvrir la collection
         </Link>
       </p>
@@ -93,10 +93,10 @@ export default function CheckoutForm() {
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-5">
       <form
         onSubmit={handleSubmit}
-        className="space-y-8 border border-[#e3dbcd] bg-[#f7f5f0] p-6 sm:p-8 lg:col-span-3"
+        className="space-y-8 border border-[#e4e1da] bg-[#f6f5f2] p-6 sm:p-8 lg:col-span-3"
       >
         <div className="space-y-5">
-          <p className={`${DISPLAY} text-2xl text-[#14241f]`}>
+          <p className={`${DISPLAY} text-2xl text-[#0f1a2e]`}>
             Livraison
           </p>
 
@@ -161,19 +161,19 @@ export default function CheckoutForm() {
         </div>
 
         <div>
-          <p className={`${DISPLAY} text-2xl text-[#14241f]`}>
+          <p className={`${DISPLAY} text-2xl text-[#0f1a2e]`}>
             Paiement
           </p>
-          <div className="mt-4 flex gap-4 border border-[#c4a46a]/70 bg-[#f7f5f0] p-4">
+          <div className="mt-4 flex gap-4 border border-[#d8bf8a]/70 bg-[#f6f5f2] p-4">
             <span
               aria-hidden="true"
-              className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#14241f]"
+              className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#0f1a2e]"
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-[#14241f]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#0f1a2e]" />
             </span>
             <div>
               <p className="font-medium">Paiement à la livraison</p>
-              <p className="mt-1 text-sm text-[#5f615b]">
+              <p className="mt-1 text-sm text-[#5b6270]">
                 Vous réglez en espèces au livreur, à la réception de votre
                 commande. Nous vous contactons par téléphone ou WhatsApp pour
                 confirmer la commande avant l&apos;expédition.
@@ -191,18 +191,18 @@ export default function CheckoutForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#14241f] py-4 text-[12px] uppercase tracking-[0.2em] text-[#f7f5f0] outline outline-1 -outline-offset-4 outline-[#c4a46a]/60 transition hover:bg-[#7d4f2c] disabled:opacity-50"
+          className="w-full bg-[#0f1a2e] py-4 text-[12px] uppercase tracking-[0.2em] text-[#f6f5f2] outline outline-1 -outline-offset-4 outline-[#d8bf8a]/60 transition hover:bg-[#85652f] disabled:opacity-50"
         >
           {loading ? "Enregistrement..." : "Confirmer ma commande"}
         </button>
       </form>
 
-      <div className="h-fit border border-[#e3dbcd] bg-[#f7f5f0] p-6 lg:col-span-2">
-        <p className={`${DISPLAY} mb-4 text-2xl text-[#14241f]`}>
+      <div className="h-fit border border-[#e4e1da] bg-[#f6f5f2] p-6 lg:col-span-2">
+        <p className={`${DISPLAY} mb-4 text-2xl text-[#0f1a2e]`}>
           Votre commande
         </p>
 
-        <div className="divide-y divide-[#e3dbcd]">
+        <div className="divide-y divide-[#e4e1da]">
           {items.map((item) => (
             <div
               key={item.variantId}
@@ -210,7 +210,7 @@ export default function CheckoutForm() {
             >
               <div>
                 <p className="font-medium">{item.productName}</p>
-                <p className="text-xs text-[#5f615b]">
+                <p className="text-xs text-[#5b6270]">
                   Pointure {item.size}, {item.color} · × {item.quantity}
                 </p>
               </div>
@@ -221,16 +221,16 @@ export default function CheckoutForm() {
           ))}
         </div>
 
-        <div className="mt-2 flex items-baseline justify-between border-t border-[#e3dbcd] pt-4">
+        <div className="mt-2 flex items-baseline justify-between border-t border-[#e4e1da] pt-4">
           <span>À payer à la livraison</span>
-          <span className={`${DISPLAY} text-2xl text-[#14241f]`}>
+          <span className={`${DISPLAY} text-2xl text-[#0f1a2e]`}>
             {formatPrice(totalPrice())}
           </span>
         </div>
 
         <Link
           href="/panier"
-          className="mt-5 block text-center text-sm text-[#5f615b] underline decoration-[#c4a46a] underline-offset-4 hover:text-[#14241f]"
+          className="mt-5 block text-center text-sm text-[#5b6270] underline decoration-[#d8bf8a] underline-offset-4 hover:text-[#0f1a2e]"
         >
           Modifier le panier
         </Link>
@@ -238,3 +238,5 @@ export default function CheckoutForm() {
     </div>
   );
 }
+
+

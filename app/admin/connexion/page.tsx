@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -33,12 +33,12 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f7f5f0] px-6">
+    <div className="flex min-h-screen items-center justify-center bg-[#f6f5f2] px-6">
       <div className="w-full max-w-sm rounded-sm bg-white p-8 shadow-[0_4px_24px_rgba(196,135,126,0.12)]">
-        <p className="text-center font-serif text-2xl text-[#7d4f2c]">
+        <p className="text-center font-serif text-2xl text-[#85652f]">
           Admin
         </p>
-        <p className="mt-1 text-center text-xs uppercase tracking-widest text-[#5f615b]">
+        <p className="mt-1 text-center text-xs uppercase tracking-widest text-[#5b6270]">
           Connexion
         </p>
 
@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-5 py-3 text-sm outline-none focus:border-[#14241f]"
+            className="rounded-sm border border-[#e4e1da] bg-[#f6f5f2] px-5 py-3 text-sm outline-none focus:border-[#0f1a2e]"
           />
           <input
             type="password"
@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
             placeholder="Mot de passe"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-5 py-3 text-sm outline-none focus:border-[#14241f]"
+            className="rounded-sm border border-[#e4e1da] bg-[#f6f5f2] px-5 py-3 text-sm outline-none focus:border-[#0f1a2e]"
           />
 
           {error && (
@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 rounded-full bg-[#14241f] py-3 text-sm uppercase tracking-widest text-white transition hover:bg-[#7d4f2c] disabled:opacity-50"
+            className="mt-2 rounded-full bg-[#0f1a2e] py-3 text-sm uppercase tracking-widest text-white transition hover:bg-[#85652f] disabled:opacity-50"
           >
             {loading ? "Connexion..." : "Se connecter"}
           </button>
@@ -76,3 +76,5 @@ export default function AdminLoginPage() {
     </div>
   );
 }
+
+

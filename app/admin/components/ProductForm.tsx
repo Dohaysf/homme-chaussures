@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -40,8 +40,8 @@ function slugify(text: string) {
 const newVariant = (): VariantInput => ({ size: "42", color: "", stock: 0, sku: "" });
 
 const inputClass =
-  "w-full rounded-lg border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-2.5 text-sm outline-none focus:border-[#14241f]";
-const labelClass = "mb-1.5 block text-sm text-[#5f615b]";
+  "w-full rounded-lg border border-[#e4e1da] bg-[#f6f5f2] px-4 py-2.5 text-sm outline-none focus:border-[#0f1a2e]";
+const labelClass = "mb-1.5 block text-sm text-[#5b6270]";
 const cardClass = "rounded-sm bg-white p-6 shadow-sm";
 
 export default function ProductForm({ categories, initial }: Props) {
@@ -220,9 +220,9 @@ export default function ProductForm({ categories, initial }: Props) {
           </label>
         </div>
 
-        <label className="block cursor-pointer rounded-sm border-2 border-dashed border-[#c4a46a] p-6 text-center">
+        <label className="block cursor-pointer rounded-sm border-2 border-dashed border-[#d8bf8a] p-6 text-center">
           <span className="text-sm font-medium">Choisir une photo depuis mon ordinateur</span>
-          <span className="mt-1 block text-xs text-[#5f615b]">JPG, PNG ou WEBP, 5 Mo maximum</span>
+          <span className="mt-1 block text-xs text-[#5b6270]">JPG, PNG ou WEBP, 5 Mo maximum</span>
           <input type="file" accept="image/jpeg,image/png,image/webp"
             className="hidden" onChange={handleImageChange} />
         </label>
@@ -245,7 +245,7 @@ export default function ProductForm({ categories, initial }: Props) {
           <p className="text-lg">Pointures, couleurs et stock</p>
           <button type="button"
             onClick={() => setVariants((prev) => [...prev, newVariant()])}
-            className="rounded-lg border border-[#14241f] px-4 py-1.5 text-sm">
+            className="rounded-lg border border-[#0f1a2e] px-4 py-1.5 text-sm">
             + Ajouter
           </button>
         </div>
@@ -284,12 +284,12 @@ export default function ProductForm({ categories, initial }: Props) {
 
       <div className="flex items-center gap-3">
         <button type="submit" disabled={saving}
-          className="rounded-lg bg-[#14241f] px-8 py-3 text-white disabled:opacity-50">
+          className="rounded-lg bg-[#0f1a2e] px-8 py-3 text-white disabled:opacity-50">
           {saving ? "Enregistrement..." : isEdit ? "Enregistrer" : "Créer le produit"}
         </button>
         {isEdit && (
           <button type="button" onClick={handleDelete} disabled={saving}
-            className="rounded-lg border border-[#e3dbcd] px-6 py-3 hover:text-red-600 disabled:opacity-50">
+            className="rounded-lg border border-[#e4e1da] px-6 py-3 hover:text-red-600 disabled:opacity-50">
             Supprimer
           </button>
         )}
@@ -297,3 +297,5 @@ export default function ProductForm({ categories, initial }: Props) {
     </form>
   );
 }
+
+

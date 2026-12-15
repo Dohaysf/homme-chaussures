@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useState, type ReactNode } from "react";
@@ -46,9 +46,9 @@ const navigation = [
 
 function BrandSeal() {
   return (
-    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D8BE82]/80 bg-[#14241f] shadow-[0_5px_14px_rgba(90,30,46,0.18)]">
+    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D8BE82]/80 bg-[#0f1a2e] shadow-[0_5px_14px_rgba(90,30,46,0.18)]">
       <div className="absolute inset-[4px] rounded-full border border-[#D8BE82]/55" />
-      <span className="relative font-[family-name:var(--font-display)] text-[15px] text-[#f7f5f0]">
+      <span className="relative font-[family-name:var(--font-display)] text-[15px] text-[#f6f5f2]">
         MH
       </span>
     </div>
@@ -57,7 +57,7 @@ function BrandSeal() {
 
 function NavIcon({ children }: { children: ReactNode }) {
   return (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ece6da] text-[#7d4f2c] transition-colors duration-300 group-hover:bg-[#14241f] group-hover:text-[#f7f5f0]">
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ece6da] text-[#85652f] transition-colors duration-300 group-hover:bg-[#0f1a2e] group-hover:text-[#f6f5f2]">
       <svg
         viewBox="0 0 24 24"
         className="h-[19px] w-[19px]"
@@ -83,7 +83,7 @@ export default function AdminLayout({
   const [desktopMenuOpen, setDesktopMenuOpen] = useState(true);
 
   return (
-    <div className="min-h-screen bg-[#f7f5f0] text-[#14241f]">
+    <div className="min-h-screen bg-[#f6f5f2] text-[#0f1a2e]">
       <div className="mx-auto flex min-h-screen max-w-[1800px]">
 
         {/* FOND SOMBRE SUR MOBILE */}
@@ -100,7 +100,7 @@ export default function AdminLayout({
         <aside
           className={`
             fixed inset-y-0 left-0 z-50 flex h-dvh w-[280px] shrink-0
-            flex-col border-r border-[#E7DED2] bg-[#f7f5f0]
+            flex-col border-r border-[#E7DED2] bg-[#f6f5f2]
             px-5 py-6 shadow-[8px_0_30px_rgba(62,34,43,0.08)]
             transition-transform duration-300 ease-in-out
             md:sticky md:top-0 md:h-screen md:shadow-none
@@ -118,7 +118,7 @@ export default function AdminLayout({
               <BrandSeal />
 
               <span className="min-w-0">
-                <span className="block font-[family-name:var(--font-display)] text-[21px] leading-none text-[#14241f]">
+                <span className="block font-[family-name:var(--font-display)] text-[21px] leading-none text-[#0f1a2e]">
                   Maison Homme
                 </span>
                 <span className="mt-1.5 block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A806B]">
@@ -131,7 +131,7 @@ export default function AdminLayout({
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Fermer le menu"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E7DED2] text-[#14241f] transition hover:bg-[#ece6da] md:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E7DED2] text-[#0f1a2e] transition hover:bg-[#ece6da] md:hidden"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -149,7 +149,7 @@ export default function AdminLayout({
           {/* TITRE DE NAVIGATION */}
           <div className="mt-9 border-t border-[#E7DED2] pt-7">
             <div className="mb-4 flex items-center gap-2 px-2">
-              <span className="h-px w-5 bg-[#c4a46a]" />
+              <span className="h-px w-5 bg-[#d8bf8a]" />
               <p className="text-[9px] font-bold uppercase tracking-[0.24em] text-[#9A806B]">
                 Gestion de la boutique
               </p>
@@ -165,12 +165,12 @@ export default function AdminLayout({
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="group flex items-center gap-3 rounded-sm border border-transparent px-3 py-3 transition-all duration-300 hover:border-[#E7DED2] hover:bg-[#f7f5f0]"
+                  className="group flex items-center gap-3 rounded-sm border border-transparent px-3 py-3 transition-all duration-300 hover:border-[#E7DED2] hover:bg-[#f6f5f2]"
                 >
                   <NavIcon>{item.icon}</NavIcon>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[12px] font-semibold text-[#3D2A30] transition-colors group-hover:text-[#14241f]">
+                    <span className="block text-[12px] font-semibold text-[#3D2A30] transition-colors group-hover:text-[#0f1a2e]">
                       {item.label}
                     </span>
                     <span className="mt-0.5 block text-[10px] text-[#9A8A7D]">
@@ -178,7 +178,7 @@ export default function AdminLayout({
                     </span>
                   </span>
 
-                  <span className="font-[family-name:var(--font-display)] text-[13px] text-[#c4a46a]/80">
+                  <span className="font-[family-name:var(--font-display)] text-[13px] text-[#d8bf8a]/80">
                     0{index + 1}
                   </span>
                 </Link>
@@ -188,7 +188,7 @@ export default function AdminLayout({
 
           {/* BAS DE LA SIDEBAR */}
           <div className="mt-auto border-t border-[#E7DED2] pt-6">
-            <div className="rounded-sm border border-[#E7DED2] bg-[#f7f5f0] p-4">
+            <div className="rounded-sm border border-[#E7DED2] bg-[#f6f5f2] p-4">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#8B9A78] shadow-[0_0_0_4px_rgba(139,154,120,0.13)]" />
                 <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#6F765F]">
@@ -196,7 +196,7 @@ export default function AdminLayout({
                 </p>
               </div>
 
-              <p className="mt-2 font-[family-name:var(--font-display)] text-[17px] text-[#14241f]">
+              <p className="mt-2 font-[family-name:var(--font-display)] text-[17px] text-[#0f1a2e]">
                 Toujours avec douceur.
               </p>
 
@@ -223,7 +223,7 @@ export default function AdminLayout({
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Ouvrir le menu"
               aria-expanded={mobileMenuOpen}
-              className="flex h-11 items-center gap-2 rounded-xl border border-[#E7DED2] bg-[#f7f5f0] px-3 text-[#14241f] shadow-sm transition hover:bg-[#ece6da] md:hidden"
+              className="flex h-11 items-center gap-2 rounded-xl border border-[#E7DED2] bg-[#f6f5f2] px-3 text-[#0f1a2e] shadow-sm transition hover:bg-[#ece6da] md:hidden"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -247,7 +247,7 @@ export default function AdminLayout({
                   ? "Masquer la barre latérale"
                   : "Afficher la barre latérale"
               }
-              className="hidden h-10 w-10 items-center justify-center rounded-xl border border-[#E7DED2] bg-[#f7f5f0] text-[#14241f] shadow-sm transition hover:bg-[#ece6da] md:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-xl border border-[#E7DED2] bg-[#f6f5f2] text-[#0f1a2e] shadow-sm transition hover:bg-[#ece6da] md:flex"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -282,7 +282,7 @@ export default function AdminLayout({
 
           {/* PIED DE PAGE */}
           <footer className="relative z-10 mx-auto mt-12 flex max-w-[1450px] flex-col items-center justify-between gap-2 border-t border-[#E7DED2] pt-5 text-center sm:flex-row sm:text-left">
-            <p className="font-[family-name:var(--font-display)] text-[15px] text-[#7d4f2c]">
+            <p className="font-[family-name:var(--font-display)] text-[15px] text-[#85652f]">
               Maison Homme
             </p>
 
@@ -295,3 +295,6 @@ export default function AdminLayout({
     </div>
   );
 }
+
+
+

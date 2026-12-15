@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -55,7 +55,7 @@ export default function OrderStatusSelect({
           setStatus(e.target.value as OrderStatusValue);
           setMessage("");
         }}
-        className="w-full rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-2.5 text-sm outline-none focus:border-[#14241f]"
+        className="w-full rounded-sm border border-[#e4e1da] bg-[#f6f5f2] px-4 py-2.5 text-sm outline-none focus:border-[#0f1a2e]"
       >
         {ORDER_STATUSES.map((s) => (
           <option key={s} value={s}>
@@ -67,7 +67,7 @@ export default function OrderStatusSelect({
       <button
         onClick={handleSave}
         disabled={!dirty || saving}
-        className="mt-3 w-full rounded-full bg-[#14241f] py-2.5 text-xs uppercase tracking-widest text-white transition hover:bg-[#7d4f2c] disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-3 w-full rounded-full bg-[#0f1a2e] py-2.5 text-xs uppercase tracking-widest text-white transition hover:bg-[#85652f] disabled:cursor-not-allowed disabled:opacity-40"
       >
         {saving ? "Enregistrement..." : "Mettre à jour"}
       </button>
@@ -77,3 +77,5 @@ export default function OrderStatusSelect({
     </div>
   );
 }
+
+

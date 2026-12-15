@@ -1,4 +1,4 @@
-
+﻿
 import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { STATUS_LABELS, STATUS_STYLES } from "@/lib/orderStatus";
@@ -284,7 +284,7 @@ function StatCard({
 }) {
   return (
     <article
-      className="group relative flex min-h-[178px] flex-col overflow-hidden rounded-[22px] border border-[#e3dbcd] p-4 shadow-[0_7px_22px_rgba(62,34,43,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(62,34,43,0.10)] sm:p-[18px]"
+      className="group relative flex min-h-[178px] flex-col overflow-hidden rounded-[22px] border border-[#e4e1da] p-4 shadow-[0_7px_22px_rgba(62,34,43,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(62,34,43,0.10)] sm:p-[18px]"
       style={{ background }}
     >
       <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full border border-white/60 transition-transform duration-500 group-hover:scale-125" />
@@ -302,11 +302,11 @@ function StatCard({
         )}
       </div>
 
-      <p className="relative mt-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5f615b]">
+      <p className="relative mt-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5b6270]">
         {label}
       </p>
 
-      <p className="relative mt-0.5 break-words font-[family-name:var(--font-display)] text-[29px] leading-tight tracking-tight text-[#14241f] sm:text-[32px]">
+      <p className="relative mt-0.5 break-words font-[family-name:var(--font-display)] text-[29px] leading-tight tracking-tight text-[#0f1a2e] sm:text-[32px]">
         {value}
       </p>
 
@@ -317,7 +317,7 @@ function StatCard({
       <div className="relative mt-auto pt-2">
         <Sparkline values={values} color={color} />
 
-        <div className="mt-1 flex items-center justify-between border-t border-[#e3dbcd]/45 pt-2">
+        <div className="mt-1 flex items-center justify-between border-t border-[#e4e1da]/45 pt-2">
           <span className="text-[10px] text-[#9B8580]">
             Activité récente
           </span>
@@ -406,12 +406,12 @@ function RevenueChart({
           >
             <stop
               offset="0%"
-              stopColor="#7d4f2c"
+              stopColor="#85652f"
               stopOpacity=".25"
             />
             <stop
               offset="100%"
-              stopColor="#7d4f2c"
+              stopColor="#85652f"
               stopOpacity=".01"
             />
           </linearGradient>
@@ -428,7 +428,7 @@ function RevenueChart({
                 y1={y}
                 x2={width - right}
                 y2={y}
-                stroke="#e3dbcd"
+                stroke="#e4e1da"
                 strokeDasharray="4 5"
               />
             );
@@ -443,7 +443,7 @@ function RevenueChart({
         <path
           d={line}
           fill="none"
-          stroke="#14241f"
+          stroke="#0f1a2e"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -459,7 +459,7 @@ function RevenueChart({
                 ? 5
                 : 3
             }
-            fill="#14241f"
+            fill="#0f1a2e"
             stroke="white"
             strokeWidth="2"
           />
@@ -532,7 +532,7 @@ function DonutChart({
           background: `conic-gradient(${gradient})`,
         }}
       >
-        <div className="absolute inset-[25px] flex flex-col items-center justify-center rounded-full bg-[#f7f5f0]">
+        <div className="absolute inset-[25px] flex flex-col items-center justify-center rounded-full bg-[#f6f5f2]">
           <span className="font-[family-name:var(--font-display)] text-[31px] text-[#402A30]">
             {formatNumber(total)}
           </span>
@@ -598,8 +598,8 @@ function ActionCard({
       href={href}
       className={`group relative flex min-h-[165px] flex-col justify-between overflow-hidden rounded-[22px] border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(75,46,46,0.12)] ${
         featured
-          ? "border-[#14241f] bg-gradient-to-br from-[#7d4f2c] to-[#14241f] text-white"
-          : "border-[#e3dbcd] bg-[#f7f5f0] text-[#14241f] hover:border-[#c4a46a]"
+          ? "border-[#0f1a2e] bg-gradient-to-br from-[#85652f] to-[#0f1a2e] text-white"
+          : "border-[#e4e1da] bg-[#f6f5f2] text-[#0f1a2e] hover:border-[#d8bf8a]"
       }`}
     >
       <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-current opacity-10 transition-transform duration-500 group-hover:scale-125" />
@@ -609,7 +609,7 @@ function ActionCard({
           className={`flex h-12 w-12 items-center justify-center rounded-sm ${
             featured
               ? "bg-white/15 text-[#F1D3B9]"
-              : "bg-[#EEE5D9] text-[#7d4f2c]"
+              : "bg-[#EEE5D9] text-[#85652f]"
           }`}
         >
           <Icon name={icon} size={23} />
@@ -619,7 +619,7 @@ function ActionCard({
           className={`font-[family-name:var(--font-display)] text-3xl ${
             featured
               ? "text-white/30"
-              : "text-[#e3dbcd]"
+              : "text-[#e4e1da]"
           }`}
         >
           {number}
@@ -645,7 +645,7 @@ function ActionCard({
           className={`mt-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] ${
             featured
               ? "text-[#E8D5A6]"
-              : "text-[#7d4f2c]"
+              : "text-[#85652f]"
           }`}
         >
           Découvrir
@@ -966,11 +966,11 @@ export default async function AdminDashboard() {
   );
 
   const statusColors = [
-    "#7d4f2c",
-    "#c4a46a",
+    "#85652f",
+    "#d8bf8a",
     "#7B8B70",
     "#C88E8D",
-    "#e3dbcd",
+    "#e4e1da",
     "#9A7B86",
     "#A8B59D",
   ];
@@ -1000,7 +1000,7 @@ export default async function AdminDashboard() {
   ).format(now);
 
   return (
-    <main className="relative min-h-screen min-w-0 overflow-hidden bg-[#f7f5f0] text-[#14241f]">
+    <main className="relative min-h-screen min-w-0 overflow-hidden bg-[#f6f5f2] text-[#0f1a2e]">
       {/* FOND */}
       <div
         aria-hidden="true"
@@ -1018,25 +1018,25 @@ export default async function AdminDashboard() {
             <div className="mb-3 flex items-center gap-3">
               <span className="h-px w-8 bg-[#C4A17C]" />
 
-              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#7d4f2c]">
+              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#85652f]">
                 Maison Homme
               </p>
             </div>
 
-            <h1 className="font-[family-name:var(--font-display)] text-[32px] leading-tight tracking-tight text-[#14241f] sm:text-[40px]">
+            <h1 className="font-[family-name:var(--font-display)] text-[32px] leading-tight tracking-tight text-[#0f1a2e] sm:text-[40px]">
               Bonjour,{" "}
-              <span className="italic text-[#7d4f2c]">
+              <span className="italic text-[#85652f]">
                 bienvenue.
               </span>
             </h1>
 
-            <p className="mt-1 text-[11px] leading-5 text-[#5f615b]">
+            <p className="mt-1 text-[11px] leading-5 text-[#5b6270]">
               Voici ce qui se passe dans votre boutique aujourd'hui.
             </p>
           </div>
 
-          <div className="flex w-fit items-center gap-2.5 rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-2.5 shadow-[0_6px_18px_rgba(75,46,46,0.04)]">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ece6da] text-[#7d4f2c]">
+          <div className="flex w-fit items-center gap-2.5 rounded-sm border border-[#e4e1da] bg-[#f6f5f2] px-4 py-2.5 shadow-[0_6px_18px_rgba(75,46,46,0.04)]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ece6da] text-[#85652f]">
               <Icon name="calendar" size={19} />
             </div>
 
@@ -1045,7 +1045,7 @@ export default async function AdminDashboard() {
                 Aujourd'hui
               </p>
 
-              <p className="mt-1 text-[11px] font-semibold capitalize text-[#14241f]">
+              <p className="mt-1 text-[11px] font-semibold capitalize text-[#0f1a2e]">
                 {todayLabel}
               </p>
             </div>
@@ -1053,32 +1053,32 @@ export default async function AdminDashboard() {
         </header>
 
         {/* HERO PREMIUM */}
-        <section className="relative isolate min-h-[220px] overflow-hidden rounded-[26px] border border-[#c4a46a]/45 bg-[#ece6da] shadow-[0_12px_28px_rgba(77,43,49,0.07)]">
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f7f5f0] via-[#ece6da] to-[#E2E8DC]" />
+        <section className="relative isolate min-h-[220px] overflow-hidden rounded-[26px] border border-[#d8bf8a]/45 bg-[#ece6da] shadow-[0_12px_28px_rgba(77,43,49,0.07)]">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f6f5f2] via-[#ece6da] to-[#E2E8DC]" />
 
           <div className="absolute -right-20 -top-28 h-[400px] w-[400px] rounded-full bg-[#ece6da]/70 blur-3xl" />
 
-          <div className="absolute right-[10%] top-[-90px] hidden h-[360px] w-[260px] rounded-t-[999px] rounded-b-[36px] border border-[#c4a46a]/45 lg:block" />
+          <div className="absolute right-[10%] top-[-90px] hidden h-[360px] w-[260px] rounded-t-[999px] rounded-b-[36px] border border-[#d8bf8a]/45 lg:block" />
 
-          <div className="absolute right-[13%] top-[-65px] hidden h-[310px] w-[220px] -rotate-3 rounded-t-[999px] rounded-b-[30px] border border-[#c4a46a]/35 lg:block" />
+          <div className="absolute right-[13%] top-[-65px] hidden h-[310px] w-[220px] -rotate-3 rounded-t-[999px] rounded-b-[30px] border border-[#d8bf8a]/35 lg:block" />
 
           <div className="absolute bottom-[-110px] right-[5%] h-[290px] w-[290px] rounded-full bg-[#B9C4AE]/45 blur-2xl" />
 
           <div className="relative z-10 flex min-h-[220px] items-center justify-between gap-6 px-6 py-6 sm:px-9 lg:px-10">
             <div className="max-w-[650px]">
               <div className="mb-3 flex items-center gap-3">
-                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7d4f2c]">
+                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#85652f]">
                   Votre espace de gestion
                 </span>
 
                 <span className="h-px w-12 bg-[#C5A27C]" />
               </div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-[36px] leading-[1.04] tracking-tight text-[#14241f] sm:text-[45px] xl:text-[50px]">
+              <h2 className="font-[family-name:var(--font-display)] text-[36px] leading-[1.04] tracking-tight text-[#0f1a2e] sm:text-[45px] xl:text-[50px]">
                 Tableau de bord
               </h2>
 
-              <p className="mt-3 max-w-[420px] text-[12px] leading-6 text-[#5f615b]">
+              <p className="mt-3 max-w-[420px] text-[12px] leading-6 text-[#5b6270]">
                 Gérez votre boutique, suivez vos performances
                 et faites grandir votre univers avec élégance.
               </p>
@@ -1086,7 +1086,7 @@ export default async function AdminDashboard() {
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <Link
                   href="/admin/produits/nouveau"
-                  className="group inline-flex items-center gap-3 rounded-sm bg-[#14241f] px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_8px_20px_rgba(100,46,62,0.15)] transition hover:bg-[#7d4f2c]"
+                  className="group inline-flex items-center gap-3 rounded-sm bg-[#0f1a2e] px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_8px_20px_rgba(100,46,62,0.15)] transition hover:bg-[#85652f]"
                 >
                   <Icon name="plus" size={16} />
 
@@ -1099,7 +1099,7 @@ export default async function AdminDashboard() {
 
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-2 rounded-sm border border-[#c4a46a]/70 bg-white/70 px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#14241f] transition hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-sm border border-[#d8bf8a]/70 bg-white/70 px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#0f1a2e] transition hover:bg-white"
                 >
                   Voir la boutique
 
@@ -1110,20 +1110,20 @@ export default async function AdminDashboard() {
 
             {/* ELEMENT DECORATIF */}
             <div className="relative hidden h-[190px] w-[230px] shrink-0 items-center justify-center lg:flex">
-              <div className="absolute h-[176px] w-[142px] rounded-t-[999px] rounded-b-[24px] border border-[#c4a46a]/75 bg-[#f7f5f0]/65 shadow-[0_14px_28px_rgba(104,61,61,0.06)]" />
+              <div className="absolute h-[176px] w-[142px] rounded-t-[999px] rounded-b-[24px] border border-[#d8bf8a]/75 bg-[#f6f5f2]/65 shadow-[0_14px_28px_rgba(104,61,61,0.06)]" />
 
-              <div className="absolute h-[158px] w-[126px] -rotate-3 rounded-t-[999px] rounded-b-[20px] border border-[#c4a46a]/45 bg-[#DFE5D8]/75 shadow-lg" />
+              <div className="absolute h-[158px] w-[126px] -rotate-3 rounded-t-[999px] rounded-b-[20px] border border-[#d8bf8a]/45 bg-[#DFE5D8]/75 shadow-lg" />
 
               <div className="relative mt-3 text-center">
-                <p className="font-[family-name:var(--font-display)] text-[46px] text-[#14241f]">
+                <p className="font-[family-name:var(--font-display)] text-[46px] text-[#0f1a2e]">
                   MH
                 </p>
 
-                <span className="block text-[8px] uppercase tracking-[0.22em] text-[#5f615b]">
+                <span className="block text-[8px] uppercase tracking-[0.22em] text-[#5b6270]">
                   Maison Homme
                 </span>
 
-                <span className="mt-3 block text-2xl text-[#c4a46a]">
+                <span className="mt-3 block text-2xl text-[#d8bf8a]">
                   ✧
                 </span>
               </div>
@@ -1145,7 +1145,7 @@ export default async function AdminDashboard() {
               value={formatNumber(productCount)}
               description="Articles dans votre catalogue"
               icon="package"
-              color="#7d4f2c"
+              color="#85652f"
               background="linear-gradient(135deg,#FCF4EF 0%,#F1DCD8 100%)"
               values={productSpark}
               change={productsChange}
@@ -1180,7 +1180,7 @@ export default async function AdminDashboard() {
               value={money(totalRevenue)}
               description="Montants encaissés"
               icon="coins"
-              color="#14241f"
+              color="#0f1a2e"
               background="linear-gradient(135deg,#F9F0E9 0%,#E8D2D0 100%)"
               values={revenueSpark}
               change={revenueChange}
@@ -1204,20 +1204,20 @@ export default async function AdminDashboard() {
 
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.25fr_1fr]">
             {/* REVENUE */}
-            <article className="min-w-0 rounded-[22px] border border-[#e3dbcd] bg-[#f7f5f0] p-5 shadow-[0_8px_24px_rgba(62,34,43,0.045)] sm:p-6">
+            <article className="min-w-0 rounded-[22px] border border-[#e4e1da] bg-[#f6f5f2] p-5 shadow-[0_8px_24px_rgba(62,34,43,0.045)] sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ece6da] text-[#7d4f2c]">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ece6da] text-[#85652f]">
                       <Icon name="chart" size={20} />
                     </div>
 
-                    <h3 className="font-[family-name:var(--font-display)] text-[21px] text-[#14241f]">
+                    <h3 className="font-[family-name:var(--font-display)] text-[21px] text-[#0f1a2e]">
                       Chiffre d'affaires
                     </h3>
                   </div>
 
-                  <p className="mt-3 font-[family-name:var(--font-display)] text-[30px] leading-tight text-[#14241f]">
+                  <p className="mt-3 font-[family-name:var(--font-display)] text-[30px] leading-tight text-[#0f1a2e]">
                     {money(revenue30)}
                   </p>
 
@@ -1230,7 +1230,7 @@ export default async function AdminDashboard() {
                   </div>
                 </div>
 
-                <span className="rounded-sm border border-[#e3dbcd] bg-[#f7f5f0] px-4 py-2 text-[10px] text-[#5f615b]">
+                <span className="rounded-sm border border-[#e4e1da] bg-[#f6f5f2] px-4 py-2 text-[10px] text-[#5b6270]">
                   30 derniers jours
                 </span>
               </div>
@@ -1239,7 +1239,7 @@ export default async function AdminDashboard() {
                 <RevenueChart values={revenueSpark} />
               </div>
 
-              <div className="mt-4 flex items-center gap-2 border-t border-[#e3dbcd] pt-3">
+              <div className="mt-4 flex items-center gap-2 border-t border-[#e4e1da] pt-3">
                 <span className="h-2 w-2 rounded-full bg-[#914B5D]" />
 
                 <p className="text-[10px] text-[#81766D]">
@@ -1249,14 +1249,14 @@ export default async function AdminDashboard() {
             </article>
 
             {/* STATUTS */}
-            <article className="min-w-0 rounded-[22px] border border-[#e3dbcd] bg-[#f7f5f0] p-5 shadow-[0_8px_24px_rgba(62,34,43,0.045)] sm:p-6">
+            <article className="min-w-0 rounded-[22px] border border-[#e4e1da] bg-[#f6f5f2] p-5 shadow-[0_8px_24px_rgba(62,34,43,0.045)] sm:p-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEE5D9] text-[#c4a46a]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEE5D9] text-[#d8bf8a]">
                   <Icon name="bag" size={20} />
                 </div>
 
                 <div>
-                  <h3 className="font-[family-name:var(--font-display)] text-[23px] text-[#14241f]">
+                  <h3 className="font-[family-name:var(--font-display)] text-[23px] text-[#0f1a2e]">
                     Répartition des commandes
                   </h3>
 
@@ -1270,13 +1270,13 @@ export default async function AdminDashboard() {
                 <DonutChart data={statusData} />
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[#e3dbcd] pt-3">
+              <div className="mt-5 flex items-center justify-between border-t border-[#e4e1da] pt-3">
                 <div>
                   <p className="text-[10px] text-[#81766D]">
                     Total des commandes
                   </p>
 
-                  <p className="mt-1 font-[family-name:var(--font-display)] text-[25px] text-[#14241f]">
+                  <p className="mt-1 font-[family-name:var(--font-display)] text-[25px] text-[#0f1a2e]">
                     {formatNumber(orderCount)}
                   </p>
                 </div>
@@ -1284,7 +1284,7 @@ export default async function AdminDashboard() {
                 <Link
                   href="/admin/commandes"
                   aria-label="Voir les commandes"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8EDEF] text-[#7d4f2c] transition hover:bg-[#7d4f2c] hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8EDEF] text-[#85652f] transition hover:bg-[#85652f] hover:text-white"
                 >
                   <Icon name="arrow" size={18} />
                 </Link>
@@ -1313,10 +1313,10 @@ export default async function AdminDashboard() {
             }
           />
 
-          <div className="overflow-hidden rounded-[22px] border border-[#e3dbcd] bg-[#f7f5f0] shadow-[0_8px_24px_rgba(62,34,43,0.045)]">
-            <div className="flex items-center justify-between border-b border-[#e3dbcd] px-5 py-4 sm:px-7">
+          <div className="overflow-hidden rounded-[22px] border border-[#e4e1da] bg-[#f6f5f2] shadow-[0_8px_24px_rgba(62,34,43,0.045)]">
+            <div className="flex items-center justify-between border-b border-[#e4e1da] px-5 py-4 sm:px-7">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8EDEF] text-[#7d4f2c]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8EDEF] text-[#85652f]">
                   <Icon name="clock" size={20} />
                 </div>
 
@@ -1331,7 +1331,7 @@ export default async function AdminDashboard() {
                 </div>
               </div>
 
-              <span className="rounded-full bg-[#ece6da] px-3 py-1.5 text-[10px] font-semibold text-[#7d4f2c]">
+              <span className="rounded-full bg-[#ece6da] px-3 py-1.5 text-[10px] font-semibold text-[#85652f]">
                 {recentOrders.length} commande
                 {recentOrders.length > 1 ? "s" : ""}
               </span>
@@ -1339,11 +1339,11 @@ export default async function AdminDashboard() {
 
             {recentOrders.length === 0 ? (
               <div className="flex flex-col items-center px-6 py-20 text-center">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#ece6da] text-[#7d4f2c]">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#ece6da] text-[#85652f]">
                   <Icon name="bag" size={32} />
                 </div>
 
-                <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl text-[#14241f]">
+                <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl text-[#0f1a2e]">
                   Une belle histoire commence ici...
                 </h3>
 
@@ -1353,7 +1353,7 @@ export default async function AdminDashboard() {
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[1.2fr_1.5fr_1fr_1.2fr_1fr_20px] gap-4 border-b border-[#e3dbcd] bg-[#f7f5f0] px-8 py-4 lg:grid">
+                <div className="hidden grid-cols-[1.2fr_1.5fr_1fr_1.2fr_1fr_20px] gap-4 border-b border-[#e4e1da] bg-[#f6f5f2] px-8 py-4 lg:grid">
                   {[
                     "Commande",
                     "Client",
@@ -1376,7 +1376,7 @@ export default async function AdminDashboard() {
                     <Link
                       key={order.id}
                       href={`/admin/commandes/${order.id}`}
-                      className="group grid grid-cols-1 gap-4 px-6 py-5 transition-colors hover:bg-[#f7f5f0] sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.2fr_1.5fr_1fr_1.2fr_1fr_20px] lg:items-center"
+                      className="group grid grid-cols-1 gap-4 px-6 py-5 transition-colors hover:bg-[#f6f5f2] sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.2fr_1.5fr_1fr_1.2fr_1fr_20px] lg:items-center"
                     >
                       <div>
                         <p className="mb-1 text-[9px] uppercase tracking-wider text-[#81766D] lg:hidden">
@@ -1389,7 +1389,7 @@ export default async function AdminDashboard() {
                       </div>
 
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEE5D9] font-[family-name:var(--font-display)] text-base text-[#7d4f2c]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEE5D9] font-[family-name:var(--font-display)] text-base text-[#85652f]">
                           {(order.user.name || "C")
                             .charAt(0)
                             .toUpperCase()}
@@ -1400,7 +1400,7 @@ export default async function AdminDashboard() {
                             Client
                           </p>
 
-                          <p className="truncate text-[12px] font-semibold text-[#14241f]">
+                          <p className="truncate text-[12px] font-semibold text-[#0f1a2e]">
                             {order.user.name || "Client"}
                           </p>
                         </div>
@@ -1411,7 +1411,7 @@ export default async function AdminDashboard() {
                           Date
                         </p>
 
-                        <span className="text-[11px] text-[#5f615b]">
+                        <span className="text-[11px] text-[#5b6270]">
                           {new Date(
                             order.createdAt
                           ).toLocaleDateString("fr-FR", {
@@ -1442,12 +1442,12 @@ export default async function AdminDashboard() {
                           Total
                         </p>
 
-                        <span className="text-[12px] font-semibold text-[#14241f]">
+                        <span className="text-[12px] font-semibold text-[#0f1a2e]">
                           {money(Number(order.total))}
                         </span>
                       </div>
 
-                      <span className="hidden text-[#c4a46a] transition-transform group-hover:translate-x-1 lg:block">
+                      <span className="hidden text-[#d8bf8a] transition-transform group-hover:translate-x-1 lg:block">
                         →
                       </span>
                     </Link>
@@ -1456,7 +1456,7 @@ export default async function AdminDashboard() {
               </>
             )}
 
-            <div className="border-t border-[#e3dbcd] bg-[#f7f5f0] px-6 py-4 text-center">
+            <div className="border-t border-[#e4e1da] bg-[#f6f5f2] px-6 py-4 text-center">
               <Link
                 href="/admin/commandes"
                 className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] text-[#8D475A] hover:text-[#B48B59]"
@@ -1506,7 +1506,7 @@ export default async function AdminDashboard() {
         </section>
 
         {/* SIGNATURE */}
-        <section className="relative overflow-hidden rounded-[22px] border border-[#c4a46a]/35 bg-gradient-to-r from-[#14241f] via-[#14241f] to-[#7d4f2c] px-6 py-6 text-white sm:px-8">
+        <section className="relative overflow-hidden rounded-[22px] border border-[#d8bf8a]/35 bg-gradient-to-r from-[#0f1a2e] via-[#0f1a2e] to-[#85652f] px-6 py-6 text-white sm:px-8">
           <div className="absolute -right-24 -top-28 h-[380px] w-[380px] rounded-full border border-[#F1D3B9]/20" />
 
           <div className="absolute -right-12 -top-16 h-[290px] w-[290px] rounded-full border border-[#F1D3B9]/20" />
@@ -1525,7 +1525,7 @@ export default async function AdminDashboard() {
                 Votre réussite.
               </h2>
 
-              <div className="mt-4 h-px w-16 bg-[#c4a46a]" />
+              <div className="mt-4 h-px w-16 bg-[#d8bf8a]" />
             </div>
 
             <div className="max-w-xs">
@@ -1545,9 +1545,9 @@ export default async function AdminDashboard() {
         </section>
 
         {/* FOOTER */}
-        <footer className="flex flex-col justify-between gap-3 border-t border-[#e3dbcd] pb-3 pt-5 sm:flex-row sm:items-center">
+        <footer className="flex flex-col justify-between gap-3 border-t border-[#e4e1da] pb-3 pt-5 sm:flex-row sm:items-center">
           <div>
-            <p className="font-[family-name:var(--font-display)] text-2xl text-[#14241f]">
+            <p className="font-[family-name:var(--font-display)] text-2xl text-[#0f1a2e]">
               Maison Homme
             </p>
 
@@ -1564,3 +1564,6 @@ export default async function AdminDashboard() {
     </main>
   );
 }
+
+
+

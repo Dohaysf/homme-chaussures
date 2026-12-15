@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { formatPrice } from "@/lib/currency";
@@ -30,8 +30,8 @@ export default async function AdminOrdersPage({
   const tabClass = (active: boolean) =>
     `rounded-sm border px-4 py-1.5 text-xs uppercase tracking-widest transition ${
       active
-        ? "border-[#14241f] bg-[#14241f] text-white"
-        : "border-[#e3dbcd] bg-white text-[#7A6B65] hover:border-[#14241f]"
+        ? "border-[#0f1a2e] bg-[#0f1a2e] text-white"
+        : "border-[#e4e1da] bg-white text-[#7A6B65] hover:border-[#0f1a2e]"
     }`;
 
   return (
@@ -54,14 +54,14 @@ export default async function AdminOrdersPage({
       </div>
 
       {orders.length === 0 ? (
-        <div className="rounded-sm bg-white p-10 text-center text-sm text-[#5f615b] shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
+        <div className="rounded-sm bg-white p-10 text-center text-sm text-[#5b6270] shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
           Aucune commande pour l&apos;instant.
         </div>
       ) : (
         <div className="overflow-x-auto rounded-sm bg-white shadow-[0_2px_12px_rgba(196,135,126,0.08)]">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#e3dbcd] text-[#5f615b]">
+              <tr className="border-b border-[#e4e1da] text-[#5b6270]">
                 <th className="p-4">N°</th>
                 <th className="p-4">Date</th>
                 <th className="p-4">Client</th>
@@ -89,7 +89,7 @@ export default async function AdminOrdersPage({
                   </td>
                   <td className="p-4">
                     <p className="font-medium">{order.user.name}</p>
-                    <p className="text-xs text-[#5f615b]">{order.user.email}</p>
+                    <p className="text-xs text-[#5b6270]">{order.user.email}</p>
                   </td>
                   <td className="p-4">{order._count.items}</td>
                   <td className="p-4">{formatPrice(order.total)}</td>
@@ -103,7 +103,7 @@ export default async function AdminOrdersPage({
                   <td className="p-4">
                     <Link
                       href={`/admin/commandes/${order.id}`}
-                      className="text-[#7A6B65] hover:text-[#7d4f2c]"
+                      className="text-[#7A6B65] hover:text-[#85652f]"
                     >
                       Voir
                     </Link>
@@ -117,3 +117,5 @@ export default async function AdminOrdersPage({
     </div>
   );
 }
+
+

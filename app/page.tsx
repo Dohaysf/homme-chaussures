@@ -1,10 +1,10 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { site } from "@/lib/config";
 import CartIcon from "@/app/components/CartIcon";
-import FloatingShoe from "@/app/components/FloatingShoe";
+import Ouverture from "@/app/components/Ouverture";
 import Galerie from "@/app/components/Galerie";
 import Lumiere from "@/app/components/Lumiere";
 import HistoireAvis from "@/app/components/HistoireAvis";
@@ -68,9 +68,9 @@ export default async function Home({
       <CartIcon />
       <Lumiere />
 
-      <header className="border-b border-sable px-6 pb-5 pt-20 sm:pt-8">
+      <header className="border-b border-laiton/30 bg-noir px-6 pb-5 pt-20 text-fond sm:pt-8">
         <div className="mx-auto grid max-w-6xl items-center gap-4 text-center lg:grid-cols-[1fr_auto_1fr]">
-          <nav className="flex justify-center gap-8 lg:justify-start">
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start">
             <Link href="#collection">Collection</Link>
             <Link href="#style">Le style</Link>
             <Link href="#pointures">Pointures</Link>
@@ -84,19 +84,7 @@ export default async function Home({
         </div>
       </header>
 
-      <section className="grid bg-noir text-fond md:min-h-[82vh] md:grid-cols-2">
-        <div className="flex flex-col justify-center px-8 py-20 lg:px-20">
-          <h1 className={`${TITRE} max-w-xl text-5xl leading-[1.1] sm:text-6xl`}>
-            L’élégance se porte jusqu’au bout des pieds.
-          </h1>
-          <p className="mt-8 max-w-md text-lg text-sable">{site.description}</p>
-          <Link href="#collection"
-            className="mt-12 self-start border border-laiton px-10 py-4 transition hover:bg-laiton hover:text-noir">
-            Découvrir la collection
-          </Link>
-        </div>
-        <FloatingShoe href={featured ? `/produits/${featured.slug}` : "#collection"} />
-      </section>
+      <Ouverture liens={categories.map((c) => ({ name: c.name, slug: c.slug }))} />
 
       <Galerie
         items={all

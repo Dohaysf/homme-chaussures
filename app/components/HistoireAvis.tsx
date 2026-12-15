@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
 import { site } from "@/lib/config";
@@ -95,3 +95,5 @@ export default function HistoireAvis() {
     </>
   );
 }
+
+

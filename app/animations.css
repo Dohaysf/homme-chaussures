@@ -1,4 +1,4 @@
-/* Titre et texte du haut : apparition en rideau */
+﻿/* Titre et texte du haut : apparition en rideau */
 main section h1 { animation: mh-rideau 1.4s cubic-bezier(.16,.84,.24,1) .2s both; }
 main section h1 + p { animation: mh-monte 1s ease-out .9s both; }
 main section h1 ~ a { animation: mh-monte 1s ease-out 1.15s both; }
@@ -88,3 +88,4 @@ main h2::after {
 @media (prefers-reduced-motion: reduce) {
   main *, main::after { animation: none !important; transition: none !important; }
 }
+

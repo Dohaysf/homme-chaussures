@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import AuthForm from "@/app/components/AuthForm";
 import { getClientSession } from "@/lib/clientSession";
 import { safeRedirect } from "@/lib/safeRedirect";
@@ -15,3 +15,5 @@ export default async function LoginPage({
 
   return <AuthForm mode="login" redirectTo={redirectTo} />;
 }
+
+

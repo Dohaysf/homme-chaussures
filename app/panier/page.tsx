@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Image from "next/image";
 import Link from "next/link";
 import { useCartStore } from "@/app/store/cartStore";
@@ -15,10 +15,10 @@ export default function CartPage() {
 
   if (!mounted) {
     return (
-      <main className="min-h-screen bg-[#f7f5f0] px-6 py-16 sm:px-12">
+      <main className="min-h-screen bg-[#f6f5f2] px-6 py-16 sm:px-12">
         <div className="mx-auto max-w-6xl animate-pulse">
-          <div className="mb-8 h-3 w-40 rounded bg-[#e3dbcd]" />
-          <div className="mb-10 h-10 w-64 rounded bg-[#e3dbcd]" />
+          <div className="mb-8 h-3 w-40 rounded bg-[#e4e1da]" />
+          <div className="mb-10 h-10 w-64 rounded bg-[#e4e1da]" />
           <div className="h-48 rounded-sm bg-white" />
         </div>
       </main>
@@ -29,33 +29,33 @@ export default function CartPage() {
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <main className="min-h-screen bg-[#f7f5f0] px-4 py-10 text-[#14241f] sm:px-8 sm:py-14 lg:px-12">
+    <main className="min-h-screen bg-[#f6f5f2] px-4 py-10 text-[#0f1a2e] sm:px-8 sm:py-14 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <Link
           href="/"
-          className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#5f615b] transition hover:text-[#14241f]"
+          className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#5b6270] transition hover:text-[#0f1a2e]"
         >
           <span aria-hidden="true">←</span>
           Retour à la collection
         </Link>
 
-        <div className="mb-10 mt-8 border-b border-[#e3dbcd] pb-8 sm:mb-12">
-          <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#c4a46a]">
+        <div className="mb-10 mt-8 border-b border-[#e4e1da] pb-8 sm:mb-12">
+          <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#d8bf8a]">
             Maison Homme
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl text-[#14241f] sm:text-5xl">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl text-[#0f1a2e] sm:text-5xl">
                 Votre panier
               </h1>
-              <p className="mt-3 text-sm text-[#5f615b]">
+              <p className="mt-3 text-sm text-[#5b6270]">
                 Retrouvez vos paires préférées avant de finaliser votre commande.
               </p>
             </div>
 
             {items.length > 0 && (
-              <p className="text-xs uppercase tracking-widest text-[#5f615b]">
+              <p className="text-xs uppercase tracking-widest text-[#5b6270]">
                 {itemCount} article{itemCount !== 1 ? "s" : ""}
               </p>
             )}
@@ -63,8 +63,8 @@ export default function CartPage() {
         </div>
 
         {items.length === 0 ? (
-          <section className="rounded-sm border border-[#e3dbcd] bg-white px-6 py-16 text-center sm:py-20">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#ece6da] text-[#14241f]">
+          <section className="rounded-sm border border-[#e4e1da] bg-white px-6 py-16 text-center sm:py-20">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#ece6da] text-[#0f1a2e]">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -79,18 +79,18 @@ export default function CartPage() {
               </svg>
             </div>
 
-            <h2 className="mt-6 font-[family-name:var(--font-display)] text-2xl text-[#14241f]">
+            <h2 className="mt-6 font-[family-name:var(--font-display)] text-2xl text-[#0f1a2e]">
               Votre panier est vide
             </h2>
 
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#5f615b]">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#5b6270]">
               Votre panier est encore vide. Découvrez notre collection et
               trouvez les paires qui vous ressemblent.
             </p>
 
             <Link
               href="/"
-              className="mt-8 inline-flex items-center justify-center rounded-sm bg-[#14241f] px-7 py-3.5 text-[10px] uppercase tracking-[0.2em] text-white transition hover:bg-[#7d4f2c]"
+              className="mt-8 inline-flex items-center justify-center rounded-sm bg-[#0f1a2e] px-7 py-3.5 text-[10px] uppercase tracking-[0.2em] text-white transition hover:bg-[#85652f]"
             >
               Découvrir la collection
             </Link>
@@ -102,7 +102,7 @@ export default function CartPage() {
                 <h2 className="font-[family-name:var(--font-display)] text-xl">
                   Vos articles
                 </h2>
-                <span className="text-xs text-[#5f615b]">
+                <span className="text-xs text-[#5b6270]">
                   {items.length} référence{items.length !== 1 ? "s" : ""}
                 </span>
               </div>
@@ -111,7 +111,7 @@ export default function CartPage() {
                 {items.map((item) => (
                   <article
                     key={item.variantId}
-                    className="rounded-sm border border-[#e3dbcd] bg-white p-4 transition hover:shadow-[0_8px_30px_rgba(41,33,31,0.04)] sm:p-5"
+                    className="rounded-sm border border-[#e4e1da] bg-white p-4 transition hover:shadow-[0_8px_30px_rgba(41,33,31,0.04)] sm:p-5"
                   >
                     <div className="flex gap-4 sm:gap-6">
                       <Link
@@ -128,7 +128,7 @@ export default function CartPage() {
                             className="object-cover transition duration-500 hover:scale-105"
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center text-xs text-[#5f615b]">
+                          <div className="flex h-full items-center justify-center text-xs text-[#5b6270]">
                             Sans image
                           </div>
                         )}
@@ -140,16 +140,16 @@ export default function CartPage() {
                             <div>
                               <Link
                                 href={`/produits/${item.productSlug}`}
-                                className="font-[family-name:var(--font-display)] text-lg text-[#14241f] transition hover:text-[#14241f] sm:text-xl"
+                                className="font-[family-name:var(--font-display)] text-lg text-[#0f1a2e] transition hover:text-[#0f1a2e] sm:text-xl"
                               >
                                 {item.productName}
                               </Link>
 
-                              <p className="mt-2 text-[10px] uppercase tracking-[0.15em] text-[#5f615b]">
+                              <p className="mt-2 text-[10px] uppercase tracking-[0.15em] text-[#5b6270]">
                                 Pointure : {item.size}
                               </p>
 
-                              <p className="mt-1 text-[10px] uppercase tracking-[0.15em] text-[#5f615b]">
+                              <p className="mt-1 text-[10px] uppercase tracking-[0.15em] text-[#5b6270]">
                                 Couleur : {item.color}
                               </p>
                             </div>
@@ -158,7 +158,7 @@ export default function CartPage() {
                               type="button"
                               onClick={() => removeItem(item.variantId)}
                               aria-label={`Retirer ${item.productName} du panier`}
-                              className="shrink-0 text-xs text-[#5f615b] transition hover:text-[#14241f]"
+                              className="shrink-0 text-xs text-[#5b6270] transition hover:text-[#0f1a2e]"
                             >
                               Retirer
                             </button>
@@ -167,11 +167,11 @@ export default function CartPage() {
 
                         <div className="flex flex-wrap items-end justify-between gap-4">
                           <div>
-                            <p className="mb-2 text-[9px] uppercase tracking-[0.18em] text-[#5f615b]">
+                            <p className="mb-2 text-[9px] uppercase tracking-[0.18em] text-[#5b6270]">
                               Quantité
                             </p>
 
-                            <div className="inline-flex items-center rounded-full border border-[#e3dbcd]">
+                            <div className="inline-flex items-center rounded-full border border-[#e4e1da]">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -181,7 +181,7 @@ export default function CartPage() {
                                   )
                                 }
                                 aria-label={`Diminuer la quantité de ${item.productName}`}
-                                className="flex h-9 w-9 items-center justify-center rounded-full text-lg text-[#14241f] transition hover:bg-[#ece6da]"
+                                className="flex h-9 w-9 items-center justify-center rounded-full text-lg text-[#0f1a2e] transition hover:bg-[#ece6da]"
                               >
                                 −
                               </button>
@@ -200,25 +200,25 @@ export default function CartPage() {
                                 }
                                 disabled={item.quantity >= item.stock}
                                 aria-label={`Augmenter la quantité de ${item.productName}`}
-                                className="flex h-9 w-9 items-center justify-center rounded-full text-lg text-[#14241f] transition hover:bg-[#ece6da] disabled:cursor-not-allowed disabled:opacity-30"
+                                className="flex h-9 w-9 items-center justify-center rounded-full text-lg text-[#0f1a2e] transition hover:bg-[#ece6da] disabled:cursor-not-allowed disabled:opacity-30"
                               >
                                 +
                               </button>
                             </div>
 
                             {item.quantity >= item.stock && (
-                              <p className="mt-2 text-[10px] text-[#7d4f2c]">
+                              <p className="mt-2 text-[10px] text-[#85652f]">
                                 Stock maximal atteint
                               </p>
                             )}
                           </div>
 
                           <div className="text-right">
-                            <p className="text-[10px] text-[#5f615b]">
+                            <p className="text-[10px] text-[#5b6270]">
                               {formatPrice(item.price)} / unité
                             </p>
 
-                            <p className="mt-1 font-[family-name:var(--font-display)] text-xl text-[#14241f]">
+                            <p className="mt-1 font-[family-name:var(--font-display)] text-xl text-[#0f1a2e]">
                               {formatPrice(item.price * item.quantity)}
                             </p>
                           </div>
@@ -231,25 +231,25 @@ export default function CartPage() {
 
               <Link
                 href="/"
-                className="mt-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#14241f] transition hover:text-[#7d4f2c]"
+                className="mt-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#0f1a2e] transition hover:text-[#85652f]"
               >
                 <span aria-hidden="true">←</span>
                 Continuer mes achats
               </Link>
             </section>
 
-            <aside className="rounded-sm border border-[#e3dbcd] bg-white p-6 shadow-[0_8px_30px_rgba(41,33,31,0.03)] sm:p-7 lg:sticky lg:top-8">
-              <p className="text-[10px] uppercase tracking-[0.25em] text-[#c4a46a]">
+            <aside className="rounded-sm border border-[#e4e1da] bg-white p-6 shadow-[0_8px_30px_rgba(41,33,31,0.03)] sm:p-7 lg:sticky lg:top-8">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-[#d8bf8a]">
                 Votre commande
               </p>
 
-              <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-[#14241f]">
+              <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-[#0f1a2e]">
                 Récapitulatif
               </h2>
 
-              <div className="mt-7 space-y-4 border-b border-[#e3dbcd] pb-5">
+              <div className="mt-7 space-y-4 border-b border-[#e4e1da] pb-5">
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-[#5f615b]">
+                  <span className="text-[#5b6270]">
                     Sous-total ({itemCount} article{itemCount !== 1 ? "s" : ""})
                   </span>
                   <span className="font-medium tabular-nums">
@@ -258,38 +258,38 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-[#5f615b]">Livraison</span>
-                  <span className="text-xs text-[#5f615b]">
+                  <span className="text-[#5b6270]">Livraison</span>
+                  <span className="text-xs text-[#5b6270]">
                     Adresse saisie à l&apos;étape suivante
                   </span>
                 </div>
               </div>
 
               <div className="flex items-end justify-between gap-4 py-5">
-                <span className="text-xs uppercase tracking-[0.15em] text-[#5f615b]">
+                <span className="text-xs uppercase tracking-[0.15em] text-[#5b6270]">
                   Total
                 </span>
 
-                <span className="font-[family-name:var(--font-display)] text-2xl text-[#14241f] tabular-nums">
+                <span className="font-[family-name:var(--font-display)] text-2xl text-[#0f1a2e] tabular-nums">
                   {formatPrice(subtotal)}
                 </span>
               </div>
 
               <Link
                 href="/checkout"
-                className="block w-full rounded-sm bg-[#14241f] px-5 py-4 text-center text-[10px] uppercase tracking-[0.2em] text-white transition hover:bg-[#7d4f2c]"
+                className="block w-full rounded-sm bg-[#0f1a2e] px-5 py-4 text-center text-[10px] uppercase tracking-[0.2em] text-white transition hover:bg-[#85652f]"
               >
                 Passer la commande
               </Link>
 
-              <p className="mt-3 text-center text-[10px] leading-5 text-[#5f615b]">
+              <p className="mt-3 text-center text-[10px] leading-5 text-[#5b6270]">
                 Vous devrez vous connecter ou créer un compte pour finaliser
                 votre commande.
               </p>
 
-              <div className="mt-7 space-y-4 border-t border-[#e3dbcd] pt-6">
+              <div className="mt-7 space-y-4 border-t border-[#e4e1da] pt-6">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ece6da] text-[#14241f]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ece6da] text-[#0f1a2e]">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -303,17 +303,17 @@ export default function CartPage() {
                     </svg>
                   </span>
                   <div>
-                    <p className="text-xs font-medium text-[#14241f]">
+                    <p className="text-xs font-medium text-[#0f1a2e]">
                       Une sélection soignée
                     </p>
-                    <p className="mt-1 text-[10px] text-[#5f615b]">
+                    <p className="mt-1 text-[10px] text-[#5b6270]">
                       Chaque détail compte
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ece6da] text-[#14241f]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ece6da] text-[#0f1a2e]">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -328,10 +328,10 @@ export default function CartPage() {
                     </svg>
                   </span>
                   <div>
-                    <p className="text-xs font-medium text-[#14241f]">
+                    <p className="text-xs font-medium text-[#0f1a2e]">
                       Paiement à la livraison
                     </p>
-                    <p className="mt-1 text-[10px] text-[#5f615b]">
+                    <p className="mt-1 text-[10px] text-[#5b6270]">
                       Vous réglez à la réception de votre commande
                     </p>
                   </div>
@@ -344,3 +344,5 @@ export default function CartPage() {
     </main>
   );
 }
+
+
